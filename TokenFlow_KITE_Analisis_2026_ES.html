@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenFlow AI – Análisis Kite (KITE) 2026</title>
+<meta name="description" content="Análisis tokenómico de Kite ($KITE): pagos de agentes de IA en USDC fuera de Kite Chain, la extensión del bloqueo de equipo e inversores sin confirmar y la captura de valor. Sin hype. Solo estructura.">
+<script data-goatcounter="https://tokenflowai.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'JetBrains Mono', monospace; background: #0a0e1a; color: #e2e8f0; line-height: 1.7; font-size: 14px; }
+
+  .header { background: linear-gradient(135deg, #0a0e1a 0%, #22180a 50%, #0a0e1a 100%); border-bottom: 1px solid #b45309; padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 200px; background: radial-gradient(ellipse, rgba(245,158,11,0.10) 0%, transparent 70%); pointer-events: none; }
+  .brand { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f59e0b; margin-bottom: 14px; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; letter-spacing: -1px; }
+  .title span { color: #f59e0b; }
+  .subtitle { font-size: 12px; color: #64748b; margin-bottom: 22px; letter-spacing: 1px; }
+  .verdict-badge { display: inline-block; padding: 8px 24px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; font-family: 'JetBrains Mono', monospace; }
+  .badge-warning { background: #451a03; color: #fb923c; border-color: #9a3412; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 36px; }
+  .stat-card { background: #0d1525; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; text-align: center; }
+  .stat-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .stat-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+  .stat-am { color: #f59e0b; }
+  .stat-green { color: #4ade80; }
+  .stat-yellow { color: #fbbf24; }
+  .stat-red { color: #f87171; }
+  .stat-orange { color: #fb923c; }
+
+  .section { background: #0d1525; border: 1px solid #1e293b; border-radius: 8px; padding: 26px; margin-bottom: 18px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+  .section-icon { width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .icon-blue { background: #1e3a5f; }
+  .icon-red { background: #450a0a; }
+  .icon-yellow { background: #422006; }
+  .icon-green { background: #052e16; }
+  .icon-am { background: #451a03; }
+  .section-title { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .section-tag { font-size: 10px; color: #475569; margin-left: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .concept-card { background: #1f1607; border: 1px solid #78350f; border-radius: 6px; padding: 16px; }
+  .concept-card-title { font-size: 11px; color: #f59e0b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .concept-card-text { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .table-wrap { overflow-x: auto; }
+  .alloc-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .alloc-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e293b; }
+  .alloc-table td { padding: 11px 12px; border-bottom: 1px solid #0f172a; font-size: 13px; vertical-align: middle; }
+  .alloc-table tr:last-child td { border-bottom: none; }
+  .alloc-table tr.stale td { color: #475569; }
+  .alloc-bar-wrap { background: #1e293b; border-radius: 2px; height: 5px; width: 90px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .alloc-bar { height: 5px; border-radius: 2px; display: block; }
+
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .pill-green { background: #052e16; color: #4ade80; }
+  .pill-yellow { background: #422006; color: #fbbf24; }
+  .pill-red { background: #450a0a; color: #f87171; }
+  .pill-am { background: #451a03; color: #fde68a; }
+
+  .pressure-meter { margin: 14px 0; }
+  .meter-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .meter-bar-wrap { background: #1e293b; border-radius: 3px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 10px; border-radius: 3px; }
+  .meter-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .meter-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+  .meter-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .meter-yellow { background: linear-gradient(90deg, #ca8a04, #fbbf24); }
+  .meter-am { background: linear-gradient(90deg, #b45309, #f59e0b); }
+  .meter-footer { display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 4px; gap: 8px; }
+
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .verdict-card { border-radius: 6px; padding: 20px; }
+  .verdict-bull { background: #052e16; border: 1px solid #166534; }
+  .verdict-bear { background: #450a0a; border: 1px solid #7f1d1d; }
+  .verdict-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .verdict-bull .verdict-title { color: #4ade80; }
+  .verdict-bear .verdict-title { color: #f87171; }
+  .verdict-item { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; padding-left: 18px; position: relative; line-height: 1.5; }
+  .verdict-item::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .verdict-bull .verdict-item::before { color: #4ade80; }
+  .verdict-bear .verdict-item::before { color: #f87171; }
+
+  .final-verdict { background: linear-gradient(135deg, #22180a, #0f172a); border: 1px solid #b45309; border-radius: 8px; padding: 30px; margin-top: 8px; }
+  .final-title { font-size: 11px; color: #f59e0b; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; font-weight: 700; }
+  .final-score { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .score-number { font-size: 68px; font-weight: 900; color: #fbbf24; line-height: 1; }
+  .score-label { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .score-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .final-text { font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+
+  .watch-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .watch-item:last-child { border-bottom: none; }
+  .watch-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-am { background: #f59e0b; }
+  .watch-text { color: #cbd5e1; }
+  .watch-text strong { color: #f8fafc; }
+
+  .note-box { background: #140e05; border-left: 3px solid #f59e0b; border-radius: 0 6px 6px 0; padding: 14px 16px; font-size: 12px; color: #94a3b8; margin: 14px 0; line-height: 1.8; }
+  .note-box.warning { border-left-color: #f59e0b; background: #0d1105; }
+  .note-box.danger { border-left-color: #ef4444; background: #0d0808; }
+  .note-box.success { border-left-color: #22c55e; background: #050f05; }
+  .note-box strong { color: #e2e8f0; }
+
+  .footer { text-align: center; padding: 28px; color: #334155; font-size: 11px; border-top: 1px solid #1e293b; margin-top: 36px; letter-spacing: 0.5px; line-height: 2; }
+  .footer a { color: #f59e0b; }
+
+  @media (max-width: 600px) {
+    .verdict-grid, .concept-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-number { font-size: 52px; }
+    .title { font-size: 28px; }
+    .final-score { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">🔵 TokenFlow AI · Investigación de Tokenómica AI</div>
+  <div class="title">Kite · <span>KITE</span></div>
+  <div class="subtitle">Análisis completo — La blockchain de pagos de agentes que su propio producto dejó atrás · 4 de diciembre de 2026</div>
+  <div class="verdict-badge badge-warning">⚠ Pagos en USDC fuera de Kite Chain · Extensión del bloqueo sin confirmar · Captura de valor sin activar</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Precio (USD)</div><div class="stat-value stat-am">~$0.107</div><div class="stat-sub">4 dic. · banda $0.105–0.11</div></div>
+    <div class="stat-card"><div class="stat-label">Cap. de Mercado</div><div class="stat-value">$250–305M</div><div class="stat-sub">Según el circulante usado</div></div>
+    <div class="stat-card"><div class="stat-label">FDV</div><div class="stat-value stat-orange">~$1,060M</div><div class="stat-sub">Mcap/FDV = 24–29%</div></div>
+    <div class="stat-card"><div class="stat-label">Desde ATH</div><div class="stat-value stat-red">-67%</div><div class="stat-sub">ATH: $0.3212 (6 mar. 2026)</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro Circ.</div><div class="stat-value">2,390–2,870M</div><div class="stat-sub">Tokenomist vs. CoinMarketCap</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro Máx.</div><div class="stat-value">10,000M</div><div class="stat-sub">Fijo, todo creado en el TGE</div></div>
+    <div class="stat-card"><div class="stat-label">Equipo + inversores</div><div class="stat-value stat-red">32%</div><div class="stat-sub">3,200M KITE</div></div>
+    <div class="stat-card"><div class="stat-label">KITE en staking</div><div class="stat-value stat-red">~13M</div><div class="stat-sub">~0.5% del circulante</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-am">🪁</div>
+      <div class="section-title">¿Qué es Kite? — Pagos autónomos para agentes de IA</div>
+      <div class="section-tag">AI / Pagos</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Kite construye infraestructura para que agentes de inteligencia artificial puedan pagar por sí solos: identidad verificable, permisos programables y límites de gasto definidos por el usuario. Nació como "la primera blockchain de pagos para IA", con su propia cadena (Kite Chain) y el token KITE. Su equipo viene de Databricks, Uber y UC Berkeley, y ha levantado unos $33–35M con PayPal Ventures y General Catalyst al frente de la Serie A y Coinbase Ventures en la extensión. El token se lanzó el 3 de noviembre de 2025 en Binance Launchpool.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-card-title">Agent Passport</div>
+        <div class="concept-card-text">Wallet e identidad para agentes: el usuario define cuánto, a quién y cuándo puede pagar su agente. Lanzado con la mainnet el 30 de abril de 2026.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Kite Chain</div>
+        <div class="concept-card-text">La L1 propia, pensada como capa de liquidación para pagos de agentes. Desde julio de 2026 ya no es la cadena principal de Passport.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">x402</div>
+        <div class="concept-card-text">Estándar abierto de pagos entre máquinas (Coinbase, Cloudflare). Kite lo soporta, pero x402 funciona en muchas cadenas y casi todo en USDC.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Módulos</div>
+        <div class="concept-card-text">Servicios de IA que, según el diseño, deben bloquear KITE en pools permanentes para activarse. Ese requisito todavía no se aplica.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🔑 Contexto de la serie:</strong> la pregunta de TokenFlow es cómo llega el valor del negocio al token. Kite añade una variante nueva: ¿qué pasa cuando el producto funciona, pero deja de usar la cadena para la que se creó el token?
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">🚪</div>
+      <div class="section-title">El giro — Passport deja Kite Chain</div>
+      <div class="section-tag">Producto</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Fecha</th><th>Cambio (changelog oficial de Kite Passport)</th><th>Efecto para KITE</th></tr></thead>
+        <tbody>
+          <tr><td><strong>30 abril 2026</strong></td><td>Mainnet y Agent Passport: liquidación en stablecoins sobre Kite Chain</td><td><span class="status-pill pill-green">Cadena propia</span></td></tr>
+          <tr><td><strong>23 junio 2026</strong></td><td>x402 empieza a liquidar en Solana</td><td><span class="status-pill pill-yellow">Multicadena</span></td></tr>
+          <tr style="background:#1f1607;"><td><strong style="color:#f59e0b;">8 julio 2026</strong></td><td>"Base is now the default settlement chain; mainnet funds have moved from Kite."</td><td><span class="status-pill pill-red">Base por defecto</span></td></tr>
+          <tr><td><strong>22 julio 2026</strong></td><td>Soporte completo para Robinhood Chain</td><td><span class="status-pill pill-yellow">Otra cadena</span></td></tr>
+          <tr><td><strong>9 octubre 2026</strong></td><td>Arc mainnet añadida a la wallet</td><td><span class="status-pill pill-yellow">Otra cadena</span></td></tr>
+          <tr style="background:#1f1607;"><td><strong style="color:#f59e0b;">17–18 noviembre 2026</strong></td><td>"Kite Chain is removed from Passport ahead of the Dec 15 bridge shutdown."</td><td><span class="status-pill pill-red">Fuera de Passport</span></td></tr>
+          <tr><td><strong>15 diciembre 2026</strong></td><td>Cierre programado del puente</td><td><span class="status-pill pill-red">Atención</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box danger" style="margin-top:14px;">
+      <strong>🔴 Lo que cambia:</strong> el token KITE se diseñó para capturar valor de la actividad en Kite Chain: gas, staking, comisiones y locks de módulos. El producto principal de la empresa ahora liquida en Base, Solana, Tempo, Robinhood Chain y Arc, y ninguna de las notas de versión desde julio menciona el token KITE. Tras la salida de Passport, la actividad diaria en Kite Chain cayó a entre ~30,000 y ~89,000 transacciones (23 nov.–4 dic.).
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Desde la lógica de la empresa tiene sentido:</strong> los agentes pagan en USDC y la liquidez de USDC está en Base y Solana. En x402, el estándar de pagos de agentes, más del 99.99% del volumen es USDC. Es una buena decisión de producto. Pero el token queda fuera del camino del dinero.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">🔒</div>
+      <div class="section-title">El bloqueo de equipo e inversores — Dos versiones</div>
+      <div class="section-tag">Unlocks</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Fuente</th><th>Qué dice</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>White paper MiCA (oct. 2025)</strong></td><td>Equipo e inversores: 1 año de cliff y 4 años de liberación</td><td><span class="status-pill pill-am">Plan original</span></td></tr>
+          <tr><td><strong>Tokenomist, Bitrue y otros trackers</strong></td><td>El 3 de noviembre de 2026 se liberaron ~640M KITE (~$75M) de equipo, asesores e inversores</td><td><span class="status-pill pill-yellow">Según calendario</span></td></tr>
+          <tr><td><strong>Análisis en OKX Orbit (24 nov.)</strong></td><td>El 30 de octubre, equipo e inversores extendieron el bloqueo 12 meses, hasta noviembre de 2027, con liberaciones trimestrales</td><td><span class="status-pill pill-yellow">No confirmado</span></td></tr>
+          <tr style="background:#1f1607;"><td><strong style="color:#f59e0b;">Datos onchain (MrNasdog)</strong></td><td>Ningún KITE salió de las wallets bloqueadas entre el 28 de agosto y el 26 de noviembre</td><td><span class="status-pill pill-green">Verificable</span></td></tr>
+          <tr><td><strong>Página oficial de tokenómica</strong></td><td>No menciona ninguna extensión ni fechas de vesting</td><td><span class="status-pill pill-red">Sin dato</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>📌 Nota sobre los datos:</strong> no encontramos un anuncio oficial de Kite sobre la extensión del bloqueo. Lo que sí se puede verificar en la cadena es que los tokens de equipo e inversores no se movieron hacia el mercado. Esa diferencia explica también la banda del circulante: CoinMarketCap cuenta ~2,870M KITE y Tokenomist y los datos onchain ~2,390M. Por eso usamos rangos para el Mcap y el Mcap/FDV.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Aunque la extensión sea real, el supply sigue ahí:</strong> 3,200M KITE de equipo e inversores, más del total que circula hoy, siguen por liberarse. Una extensión mueve la fecha; no cambia la cantidad. Y según el calendario original, ecosistema y módulos siguen liberando cada mes (unos 175M KITE el día 3 de diciembre, enero y febrero, si se mantiene el plan).
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📊</div>
+      <div class="section-title">Estructura del suministro</div>
+      <div class="section-tag">Supply Analysis</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Categoría</th><th>% Supply</th><th>Calendario original (white paper MiCA)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ecosistema y comunidad</strong></td><td>48% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:100%;background:#f59e0b;"></div></div></td><td>30% en el lanzamiento, resto lineal 4 años</td></tr>
+          <tr><td><strong>Módulos</strong></td><td>20% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:42%;background:#fb923c;"></div></div></td><td>60% en el lanzamiento, resto lineal 4 años</td></tr>
+          <tr><td><strong>Equipo, asesores y primeros colaboradores</strong></td><td>20% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:42%;background:#ef4444;"></div></div></td><td style="color:#f87171;">⚠ 1 año de cliff + 4 años (¿extendido?)</td></tr>
+          <tr><td><strong>Inversores</strong></td><td>12% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:25%;background:#f87171;"></div></div></td><td style="color:#f87171;">⚠ 1 año de cliff + 4 años (¿extendido?)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:20px;">
+      <div class="meter-label">Mcap/FDV — comparativa con tokens analizados por TokenFlow AI</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Maple (SYRUP)</span><span>92%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:92%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Pyth (PYTH)</span><span>79%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:79%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Plume (PLUME)</span><span>68%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:68%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Walrus (WAL)</span><span>52%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:52%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>DoubleZero (2Z)</span><span>35%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:35%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#f59e0b;font-weight:700;margin-bottom:3px;"><span>Kite (KITE)</span><span>24–29% ⚠</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-am" style="width:27%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kaito (KAITO)</span><span>24%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:24%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Gensyn (AI)</span><span>13%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:13%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>📌 Otra discrepancia documentada:</strong> el white paper MiCA indicaba un 27% del supply en circulación en el lanzamiento, mientras que la ficha de listado en Binance mostraba un 18% (1,800M KITE). Además, el 27 de octubre de 2026 una wallet del equipo transfirió 263M KITE a una wallet de ecosistema, que sigue bajo control del proyecto.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">💰</div>
+      <div class="section-title">Captura de valor — Un diseño que todavía no funciona</div>
+      <div class="section-tag">Mecanismo</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Según la página oficial de tokenómica, el protocolo cobraría una pequeña comisión por cada transacción de servicios de IA y podría cambiarla por KITE en el mercado. Además, los módulos deberían bloquear KITE en pools permanentes, y las emisiones pasarían de recompensas iniciales a recompensas pagadas con ingresos. Sobre el papel es un diseño completo. Según los datos onchain revisados el 26 de noviembre, ninguna de esas piezas está activa: la conversión de comisiones no funciona, no hay recompras, no hay quema y los locks de módulos no empezaron.</p>
+    <div class="pressure-meter">
+      <div class="meter-label">Vínculo entre los pagos de agentes y el token</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:10%;"></div></div>
+      <div class="meter-footer"><span>Ninguno</span><span style="color:#f87171;">🔴 Diseñado, no activo; y los pagos ya no pasan por Kite Chain</span><span>Directo</span></div>
+    </div>
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="alloc-table">
+        <thead><tr><th>Protocolo</th><th>Cómo llega el valor al token</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Livepeer (LPT)</strong></td><td>No llega: comisiones a operadores, inflación a stakers</td></tr>
+          <tr><td><strong>Maple (SYRUP)</strong></td><td>10–30% de los ingresos a recompras</td></tr>
+          <tr><td><strong>Pyth (PYTH)</strong></td><td>100% de los ingresos de productos a recompras</td></tr>
+          <tr><td><strong>Centrifuge (CFG)</strong></td><td>El valor pasa a acciones de la empresa</td></tr>
+          <tr><td><strong>Kaito (KAITO)</strong></td><td>Acceso a airdrops y campañas mediante staking</td></tr>
+          <tr><td><strong>Plume (PLUME)</strong></td><td>Gas y staking; las licencias quedan en la empresa</td></tr>
+          <tr><td><strong>Gensyn (AI)</strong></td><td>0.5% del volumen de Delphi a recompras; 70% se quema, sin datos públicos</td></tr>
+          <tr style="background:#1f1607;"><td><strong style="color:#f59e0b;">Kite (KITE)</strong></td><td>Comisiones a KITE en el diseño, sin activar; los pagos viajan en USDC por otras cadenas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">🛡</div>
+      <div class="section-title">Agosto 2026 — Ataque y migración del contrato</div>
+      <div class="section-tag">Seguridad</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">El 6 de agosto, la Fundación Kite detectó transferencias anómalas del token KITE en Ethereum y suspendió las transferencias y los canales cross-chain. Según la fundación, no se robaron tokens. Después desplegó un nuevo contrato ERC-20 y migró a todos los holders 1:1, con una instantánea del 6 de agosto y excluyendo las direcciones del atacante. Exchanges como Bitget completaron el canje a finales de agosto.</p>
+    <div class="note-box warning">
+      <strong>⚠ Cómo leerlo:</strong> la respuesta fue rápida y el supply total no cambió. Pero el episodio muestra que la fundación puede congelar y reemplazar el contrato del token, un nivel de control centralizado que conviene tener presente.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">⚔</div>
+      <div class="section-title">Posicionamiento competitivo</div>
+      <div class="section-tag">Pagos de Agentes</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Proyecto</th><th>Enfoque</th><th>vs. KITE</th></tr></thead>
+        <tbody>
+          <tr style="background:#1f1607;"><td><strong style="color:#f59e0b;">Kite (KITE)</strong></td><td>Passport: identidad y wallet para agentes</td><td>— Respaldo de PayPal y Coinbase Ventures</td></tr>
+          <tr><td><strong>Coinbase x402 + Base</strong></td><td>Estándar abierto de pagos en USDC</td><td>Donde hoy liquida el propio Passport</td></tr>
+          <tr><td><strong>Stripe / Tempo</strong></td><td>Pagos de máquinas y cadena de pagos propia</td><td>Gran distribución, sin token especulativo</td></tr>
+          <tr><td><strong>Solana</strong></td><td>Liquidación rápida y barata en USDC</td><td>Gran parte de las transacciones x402</td></tr>
+          <tr><td><strong>Virtuals (VIRTUAL)</strong></td><td>Plataforma de agentes con su propio token</td><td>Analizado por TokenFlow; su token sí está en el flujo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>Posición de Kite:</strong> como empresa, Kite se está posicionando como capa de identidad y autorización que funciona sobre cualquier cadena. Esa estrategia amplía su mercado. Pero en ese modelo, el valor lo captura la empresa o el USDC, no necesariamente el token de una cadena que el producto ya no usa.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📉</div>
+      <div class="section-title">Estructura del precio</div>
+      <div class="section-tag">Mercado</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Volumen 24h</div><div class="stat-value">~$22M</div><div class="stat-sub">CoinMarketCap</div></div>
+      <div class="stat-card"><div class="stat-label">Holders</div><div class="stat-value">~106K</div><div class="stat-sub">CoinMarketCap</div></div>
+      <div class="stat-card"><div class="stat-label">1 de diciembre</div><div class="stat-value stat-red">~-14%</div><div class="stat-sub">En torno a un desbloqueo</div></div>
+      <div class="stat-card"><div class="stat-label">Desde el ATL</div><div class="stat-value stat-am">+73%</div><div class="stat-sub">ATL: $0.0612 (4 nov. 2025)</div></div>
+    </div>
+    <div class="pressure-meter"><div class="meter-label">Recorrido desde ATH ($0.3212)</div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:67%;"></div></div><div class="meter-footer"><span>ATH</span><span style="color:#f87171;">🔴 -67%</span><span>ATL</span></div></div>
+    <div class="note-box warning" style="margin-top:14px;">
+      KITE debutó en noviembre de 2025 cerca de $0.06, llegó a $0.32 en marzo de 2026 y desde entonces cayó dos tercios. La última semana pasó de ~$0.14 a ~$0.11. Con un FDV de más de $1,000M, el mercado todavía valora la red como si el token fuera a capturar una parte relevante de la economía de agentes.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-am">⚖</div>
+      <div class="section-title">Argumentos alcistas vs. bajistas</div>
+      <div class="section-tag">Veredicto TokenFlow</div>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-bull">
+        <div class="verdict-title">🟢 Argumentos alcistas</div>
+        <div class="verdict-item">Inversores de primer nivel: PayPal Ventures, General Catalyst, Coinbase Ventures</div>
+        <div class="verdict-item">Producto real: Passport funciona con PayPal, Shopify y Claude</div>
+        <div class="verdict-item">Sector en crecimiento: pagos autónomos de agentes de IA</div>
+        <div class="verdict-item">Supply fijo, sin inflación</div>
+        <div class="verdict-item">Los tokens de equipo e inversores no se han movido al mercado</div>
+      </div>
+      <div class="verdict-card verdict-bear">
+        <div class="verdict-title">🔴 Argumentos bajistas</div>
+        <div class="verdict-item">Passport liquida en Base y quitó Kite Chain</div>
+        <div class="verdict-item">Los pagos de agentes van en USDC, sin KITE</div>
+        <div class="verdict-item">Conversión de comisiones, recompras, quema y locks: nada activo</div>
+        <div class="verdict-item">Extensión del bloqueo sin anuncio oficial</div>
+        <div class="verdict-item">3,200M KITE de equipo e inversores por liberar</div>
+        <div class="verdict-item">Ataque y migración del contrato en agosto</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <div class="final-title">TokenFlow AI · Veredicto Final</div>
+    <div class="final-score">
+      <div class="score-number">3.0</div>
+      <div>
+        <div class="score-label">Buena empresa · Token fuera del camino</div>
+        <div class="score-sub">sobre 10 · El producto avanza; la cadena y el token quedan atrás</div>
+      </div>
+    </div>
+    <div class="final-text">
+      Kite tiene uno de los mejores respaldos del sector de agentes de IA y un producto que funciona. Agent Passport resuelve un problema real: dejar que un agente pague sin entregarle las llaves de tu cuenta.<br><br>
+      El problema para el token es que el propio producto lo dejó atrás. En julio, Passport pasó a liquidar en Base; en noviembre, quitó Kite Chain, y el puente cierra el 15 de diciembre. Los pagos de agentes viajan en USDC por otras cadenas, y el mecanismo que debía convertir comisiones en KITE todavía no funciona.<br><br>
+      En cuanto al supply, la extensión del bloqueo de equipo e inversores, si se confirma, es una buena señal. Pero no la pudimos verificar en una fuente oficial, y los 3,200M KITE siguen por liberarse. En la serie, Kite comparte el 3/10 de Kaito: dos empresas sólidas cuyo token no tiene un camino claro hacia el valor que generan.<br><br>
+      <strong>¿Qué cambiaría el veredicto?</strong> Un anuncio oficial de la extensión del bloqueo con calendario completo, la activación de la conversión de comisiones a KITE con datos públicos, y un papel concreto para KITE en el modelo multicadena de Passport.
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:20px;">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👁</div>
+      <div class="section-title">Qué vigilar en los próximos 30–90 días</div>
+      <div class="section-tag">Lista de Monitoreo</div>
+    </div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>15 de diciembre:</strong> cierre del puente de Kite Chain. Ver qué pasa con la actividad de la cadena y con los holders que usan el puente.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-am"></div><div class="watch-text"><strong>Confirmación oficial del bloqueo:</strong> un anuncio de Kite con fechas y montos resolvería la mayor duda del supply.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>Wallets de equipo e inversores:</strong> cualquier movimiento hacia exchanges sería la señal más clara.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Liberaciones del día 3:</strong> ecosistema y módulos, unos 175M KITE al mes según el calendario original.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-green"></div><div class="watch-text"><strong>Nuevo papel para KITE:</strong> conversión de comisiones, locks de módulos o cualquier uso del token dentro de Passport.</div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong style="color:#f59e0b;">TokenFlow AI</strong> · Investigación de tokenómica AI, DePIN y RWA · Sin hype. Solo estructura.<br>
+  Fecha del análisis: 4 de diciembre de 2026 · Este análisis no constituye asesoramiento de inversión. DYOR.<br>
+  Fuentes: CoinMarketCap, Tokenomist, changelog de Kite Passport, Kite Foundation, OKX Orbit (CryptoX-ray), MrNasdog, Bitrue, ChainCatcher, Cryptopolitan, Binance Research, CryptoSlate<br>
+  <a href="https://t.me/TokenFlowAI">Únete en Telegram</a> · <a href="https://wa.me/?text=An%C3%A1lisis%20de%20Kite%20(%24KITE)%20por%20TokenFlow%20AI%3A%20https%3A%2F%2Fbmisi70.github.io%2Ftokenflowai.github.io%2FTokenFlow_KITE_Analisis_2026_ES.html">Compartir por WhatsApp</a>
+</div>
+
+</body>
+</html>
