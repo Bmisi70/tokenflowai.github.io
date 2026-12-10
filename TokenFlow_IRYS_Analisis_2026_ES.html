@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenFlow AI – Análisis Irys (IRYS) 2026</title>
+<meta name="description" content="Análisis tokenómico de Irys ($IRYS): la extensión oficial del bloqueo de equipo e inversores, el 40% del supply sin calendario, la inflación, la quema sin datos y el squeeze de octubre. Sin hype. Solo estructura.">
+<script data-goatcounter="https://tokenflowai.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'JetBrains Mono', monospace; background: #0a0e1a; color: #e2e8f0; line-height: 1.7; font-size: 14px; }
+
+  .header { background: linear-gradient(135deg, #0a0e1a 0%, #26111e 50%, #0a0e1a 100%); border-bottom: 1px solid #be185d; padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 200px; background: radial-gradient(ellipse, rgba(244,114,182,0.10) 0%, transparent 70%); pointer-events: none; }
+  .brand { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #f472b6; margin-bottom: 14px; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; letter-spacing: -1px; }
+  .title span { color: #f472b6; }
+  .subtitle { font-size: 12px; color: #64748b; margin-bottom: 22px; letter-spacing: 1px; }
+  .verdict-badge { display: inline-block; padding: 8px 24px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; font-family: 'JetBrains Mono', monospace; }
+  .badge-warning { background: #451a03; color: #fb923c; border-color: #9a3412; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 36px; }
+  .stat-card { background: #0d1525; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; text-align: center; }
+  .stat-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .stat-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+  .stat-pk { color: #f472b6; }
+  .stat-green { color: #4ade80; }
+  .stat-yellow { color: #fbbf24; }
+  .stat-red { color: #f87171; }
+  .stat-orange { color: #fb923c; }
+
+  .section { background: #0d1525; border: 1px solid #1e293b; border-radius: 8px; padding: 26px; margin-bottom: 18px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+  .section-icon { width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .icon-blue { background: #1e3a5f; }
+  .icon-red { background: #450a0a; }
+  .icon-yellow { background: #422006; }
+  .icon-green { background: #052e16; }
+  .icon-pk { background: #500724; }
+  .section-title { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .section-tag { font-size: 10px; color: #475569; margin-left: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .concept-card { background: #24101c; border: 1px solid #831843; border-radius: 6px; padding: 16px; }
+  .concept-card-title { font-size: 11px; color: #f472b6; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .concept-card-text { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .table-wrap { overflow-x: auto; }
+  .alloc-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .alloc-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e293b; }
+  .alloc-table td { padding: 11px 12px; border-bottom: 1px solid #0f172a; font-size: 13px; vertical-align: middle; }
+  .alloc-table tr:last-child td { border-bottom: none; }
+  .alloc-table tr.stale td { color: #475569; }
+  .alloc-bar-wrap { background: #1e293b; border-radius: 2px; height: 5px; width: 90px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .alloc-bar { height: 5px; border-radius: 2px; display: block; }
+
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .pill-green { background: #052e16; color: #4ade80; }
+  .pill-yellow { background: #422006; color: #fbbf24; }
+  .pill-red { background: #450a0a; color: #f87171; }
+  .pill-pk { background: #500724; color: #fbcfe8; }
+
+  .pressure-meter { margin: 14px 0; }
+  .meter-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .meter-bar-wrap { background: #1e293b; border-radius: 3px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 10px; border-radius: 3px; }
+  .meter-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .meter-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+  .meter-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .meter-yellow { background: linear-gradient(90deg, #ca8a04, #fbbf24); }
+  .meter-pk { background: linear-gradient(90deg, #be185d, #f472b6); }
+  .meter-footer { display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 4px; gap: 8px; }
+
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .verdict-card { border-radius: 6px; padding: 20px; }
+  .verdict-bull { background: #052e16; border: 1px solid #166534; }
+  .verdict-bear { background: #450a0a; border: 1px solid #7f1d1d; }
+  .verdict-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .verdict-bull .verdict-title { color: #4ade80; }
+  .verdict-bear .verdict-title { color: #f87171; }
+  .verdict-item { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; padding-left: 18px; position: relative; line-height: 1.5; }
+  .verdict-item::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .verdict-bull .verdict-item::before { color: #4ade80; }
+  .verdict-bear .verdict-item::before { color: #f87171; }
+
+  .final-verdict { background: linear-gradient(135deg, #26111e, #0f172a); border: 1px solid #be185d; border-radius: 8px; padding: 30px; margin-top: 8px; }
+  .final-title { font-size: 11px; color: #f472b6; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; font-weight: 700; }
+  .final-score { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .score-number { font-size: 68px; font-weight: 900; color: #fbbf24; line-height: 1; }
+  .score-label { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .score-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .final-text { font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+
+  .watch-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .watch-item:last-child { border-bottom: none; }
+  .watch-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-pk { background: #f472b6; }
+  .watch-text { color: #cbd5e1; }
+  .watch-text strong { color: #f8fafc; }
+
+  .note-box { background: #1a0a14; border-left: 3px solid #f472b6; border-radius: 0 6px 6px 0; padding: 14px 16px; font-size: 12px; color: #94a3b8; margin: 14px 0; line-height: 1.8; }
+  .note-box.warning { border-left-color: #f59e0b; background: #0d1105; }
+  .note-box.danger { border-left-color: #ef4444; background: #0d0808; }
+  .note-box.success { border-left-color: #22c55e; background: #050f05; }
+  .note-box strong { color: #e2e8f0; }
+
+  .footer { text-align: center; padding: 28px; color: #334155; font-size: 11px; border-top: 1px solid #1e293b; margin-top: 36px; letter-spacing: 0.5px; line-height: 2; }
+  .footer a { color: #f472b6; }
+
+  @media (max-width: 600px) {
+    .verdict-grid, .concept-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-number { font-size: 52px; }
+    .title { font-size: 28px; }
+    .final-score { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">🔵 TokenFlow AI · Investigación de Tokenómica AI</div>
+  <div class="title">Irys · <span>IRYS</span></div>
+  <div class="subtitle">Análisis completo — Una extensión del bloqueo oficial y el resto del supply sin calendario · 11 de diciembre de 2026</div>
+  <div class="verdict-badge badge-warning">⚠ Bloqueo de insiders extendido a 2027 · 40% del supply sin calendario · Quema sin datos públicos</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Precio (USD)</div><div class="stat-value stat-pk">~$0.0116</div><div class="stat-sub">10 dic. · CoinGecko / CMC</div></div>
+    <div class="stat-card"><div class="stat-label">Cap. de Mercado</div><div class="stat-value">$23–30M</div><div class="stat-sub">Según el circulante usado</div></div>
+    <div class="stat-card"><div class="stat-label">FDV</div><div class="stat-value stat-orange">~$116M</div><div class="stat-sub">Mcap/FDV = 20–26%</div></div>
+    <div class="stat-card"><div class="stat-label">Desde ATH</div><div class="stat-value stat-red">-96%</div><div class="stat-sub">ATH: $0.3148 (23 oct. 2026)</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro Circ.</div><div class="stat-value">2,000–2,560M</div><div class="stat-sub">CoinGecko vs. CoinMarketCap</div></div>
+    <div class="stat-card"><div class="stat-label">Supply inicial</div><div class="stat-value">10,000M</div><div class="stat-sub">+2% anual de emisión</div></div>
+    <div class="stat-card"><div class="stat-label">Equipo + inversores</div><div class="stat-value stat-green">44.1%</div><div class="stat-sub">Bloqueado hasta nov. 2027</div></div>
+    <div class="stat-card"><div class="stat-label">Sin calendario</div><div class="stat-value stat-red">39.9%</div><div class="stat-sub">Ecosistema + Fundación</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-pk">🗄</div>
+      <div class="section-title">¿Qué es Irys? — Datos que la cadena puede usar</div>
+      <div class="section-tag">Datos / AI</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Irys es una blockchain de capa 1 que se presenta como "datachain programable": une el almacenamiento de datos y la ejecución de contratos inteligentes en una sola red. La idea es que los datos guardados (por ejemplo, datasets para IA) no queden inactivos, sino que los contratos puedan leerlos y usarlos directamente. El equipo viene de Bundlr, que fue durante años la principal capa de subida de datos de Arweave. El token IRYS se lanzó el 25 de noviembre de 2025 y se usa para pagar el almacenamiento y la ejecución y para el staking.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-card-title">Almacenamiento</div>
+        <div class="concept-card-text">Temporal o permanente. Las tarifas se fijan en bandas de dólares revisadas cada año, para que el costo no dependa del precio del token.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">IrysVM</div>
+        <div class="concept-card-text">Capa de ejecución compatible con EVM, que permite a los contratos leer y procesar los datos guardados en la propia cadena.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Mineros y validadores</div>
+        <div class="concept-card-text">Deben hacer staking de IRYS y demostrar continuamente que guardan las particiones de datos asignadas.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Storage Endowment</div>
+        <div class="concept-card-text">Fondo que recibe las tarifas de almacenamiento permanente y queda fuera del supply circulante, como en Arweave.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🔑 Contexto de la serie:</strong> la semana pasada, en Kite, se habló de una extensión del bloqueo que no pudimos confirmar en ninguna fuente oficial. Irys hizo lo mismo, pero con anuncio público y calendario actualizado en los trackers. La pregunta de esta semana: ¿cuánto pesa una buena señal de los insiders cuando el resto del supply no tiene calendario?
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">🔒</div>
+      <div class="section-title">La extensión del bloqueo — Esta vez, oficial</div>
+      <div class="section-tag">Unlocks</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Grupo</th><th>Antes</th><th>Ahora (anuncio del 24 nov. 2026)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Equipo y asesores (18.8%)</strong></td><td>36 meses desde el 25 dic. 2026</td><td><span class="status-pill pill-green">Desde el 25 nov. 2027 hasta oct. 2030</span></td></tr>
+          <tr><td><strong>Inversores (25.3%)</strong></td><td>36 meses desde el 25 dic. 2026</td><td><span class="status-pill pill-green">Desde el 25 nov. 2027 hasta oct. 2030</span></td></tr>
+          <tr><td><strong>Ronda Echo (0.72%)</strong></td><td>Diario desde el 25 nov. 2026</td><td><span class="status-pill pill-green">Diario desde el 25 nov. 2027</span></td></tr>
+          <tr style="background:#24101c;"><td><strong style="color:#f472b6;">Total</strong></td><td>~120.5M IRYS al mes desde diciembre</td><td><span class="status-pill pill-pk">4,410M IRYS (44.1%) retrasados 1 año</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box success" style="margin-top:14px;">
+      <strong>🟢 Lo que dijo Irys:</strong> "Nuestro primer año fue de construcción. Lanzamos la mainnet, los hardforks Aurora y Borealis y Cascade, nuestra mayor actualización desde el lanzamiento. Extendemos nuestro compromiso y le damos a la red otro año para demostrar su valor con uso real." El anuncio se publicó en X el 24 de noviembre, y Tokenomist actualizó el calendario citando esa publicación.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Lo que no cambia:</strong> la extensión mueve la fecha, no la cantidad. Desde noviembre de 2027 se liberarán ~120.5M IRYS al mes durante 36 meses, hasta octubre de 2030. Al precio actual son ~$1.4M al mes, pero con el circulante actual, cada liberación equivale a un 5–6% del supply en el mercado.
+    </div>
+    <div class="note-box">
+      <strong>📌 Nota sobre los datos:</strong> la página de CoinGecko aún muestra un desbloqueo de 120.5M IRYS para el 25 de diciembre de 2026, de acuerdo con el calendario anterior. Tokenomist ya refleja el nuevo calendario y la extensión.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📊</div>
+      <div class="section-title">Estructura del suministro — El 40% sin fecha</div>
+      <div class="section-tag">Supply Analysis</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Categoría</th><th>% Supply</th><th>Calendario</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ecosistema</strong></td><td>30% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:100%;background:#f472b6;"></div></div></td><td style="color:#f87171;">⚠ Sin montos ni fechas publicados</td></tr>
+          <tr><td><strong>Inversores</strong></td><td>25.3% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:84%;background:#4ade80;"></div></div></td><td style="color:#4ade80;">Bloqueado hasta nov. 2027, luego 36 meses</td></tr>
+          <tr><td><strong>Equipo y asesores</strong></td><td>18.8% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:63%;background:#4ade80;"></div></div></td><td style="color:#4ade80;">Bloqueado hasta nov. 2027, luego 36 meses</td></tr>
+          <tr><td><strong>Fundación</strong></td><td>9.9% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:33%;background:#ef4444;"></div></div></td><td style="color:#f87171;">⚠ Sin montos ni fechas publicados</td></tr>
+          <tr><td><strong>Airdrop e incentivos futuros</strong></td><td>8% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:27%;background:#fb923c;"></div></div></td><td>Contado como liberado</td></tr>
+          <tr><td><strong>Liquidez y socios de lanzamiento</strong></td><td>8% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:27%;background:#fb923c;"></div></div></td><td>Contado como liberado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:20px;">
+      <div class="meter-label">Mcap/FDV — comparativa con tokens analizados por TokenFlow AI</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Maple (SYRUP)</span><span>92%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:92%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Pyth (PYTH)</span><span>79%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:79%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Plume (PLUME)</span><span>68%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:68%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Walrus (WAL)</span><span>52%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:52%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>DoubleZero (2Z)</span><span>35%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:35%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kite (KITE)</span><span>24–29%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:27%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kaito (KAITO)</span><span>24%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:24%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#f472b6;font-weight:700;margin-bottom:3px;"><span>Irys (IRYS)</span><span>20–26% ⚠</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-pk" style="width:23%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Gensyn (AI)</span><span>13%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:13%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="note-box danger">
+      <strong>🔴 El 40% sin calendario:</strong> Ecosistema (3,000M) y Fundación (990M) suman 3,990M IRYS sin montos ni fechas de liberación publicados por Irys. El gráfico del whitepaper parece mostrarlos subiendo de forma gradual durante cuatro años, pero es una lectura aproximada. Según Tokenomist, unos 400M del circulante actual vendrían ya del Ecosistema. Es supply que puede llegar al mercado sin aviso previo.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Inflación:</strong> además del supply inicial, Irys emite un 2% anual para validadores y mineros, que se reduce a la mitad cada cuatro años. El blog oficial habla de un supply "limitado" a 10,000M, pero el whitepaper lo llama supply inicial, y su propio gráfico llega a ~11,200M en el mes 60. Los trackers no muestran supply máximo. Además, CoinGecko cuenta 2,000M en circulación y CoinMarketCap 2,560M; por eso usamos rangos.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">🔥</div>
+      <div class="section-title">Captura de valor — Quema por uso, sin datos</div>
+      <div class="section-tag">Mecanismo</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Todas las comisiones de la red se pagan en IRYS. Según el diseño, el 50% de las comisiones de ejecución se quema, y las tarifas de almacenamiento permanente van al Storage Endowment, que queda fuera de circulación. La idea es que, con suficiente uso, la quema y el endowment superen la emisión del 2% y el token se vuelva deflacionario. Es un diseño directo, parecido al de Arweave, que analizamos en la serie.</p>
+    <div class="stats-grid" style="margin-bottom:6px;">
+      <div class="stat-card"><div class="stat-label">Comisiones de ejecución</div><div class="stat-value stat-pk">50%</div><div class="stat-sub">Se queman</div></div>
+      <div class="stat-card"><div class="stat-label">Almacenamiento temporal</div><div class="stat-value stat-orange">95%</div><div class="stat-sub">¿Quema o tesoro?</div></div>
+      <div class="stat-card"><div class="stat-label">Emisión anual</div><div class="stat-value stat-red">2%</div><div class="stat-sub">Se reduce a la mitad cada 4 años</div></div>
+      <div class="stat-card"><div class="stat-label">Quemado (datos públicos)</div><div class="stat-value stat-red">—</div><div class="stat-sub">Tokenomist: sin datos</div></div>
+    </div>
+    <div class="pressure-meter" style="margin-top:14px;">
+      <div class="meter-label">Vínculo entre el uso de la red y el token</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:55%;"></div></div>
+      <div class="meter-footer"><span>Ninguno</span><span style="color:#fb923c;">🟠 Directo en el diseño, sin verificación pública</span><span>Directo</span></div>
+    </div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ Dos documentos, dos versiones:</strong> el blog de tokenómica dice que el 95% de las tarifas de almacenamiento temporal se quema. El whitepaper dice que ese 95% va a un tesoro que paga a los mineros de almacenamiento. Además, no hay un panel público con las comisiones cobradas ni los tokens quemados. Igual que en Gensyn: hay mecanismo, pero todavía no hay forma de medirlo.
+    </div>
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="alloc-table">
+        <thead><tr><th>Protocolo</th><th>Cómo llega el valor al token</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arweave (AR)</strong></td><td>Endowment de almacenamiento como sumidero de AR</td></tr>
+          <tr><td><strong>Maple (SYRUP)</strong></td><td>10–30% de los ingresos a recompras</td></tr>
+          <tr><td><strong>Pyth (PYTH)</strong></td><td>100% de los ingresos de productos a recompras</td></tr>
+          <tr><td><strong>Kaito (KAITO)</strong></td><td>Acceso a airdrops y campañas mediante staking</td></tr>
+          <tr><td><strong>Plume (PLUME)</strong></td><td>Gas y staking; las licencias quedan en la empresa</td></tr>
+          <tr><td><strong>Gensyn (AI)</strong></td><td>0.5% del volumen de Delphi a recompras; 70% se quema, sin datos públicos</td></tr>
+          <tr><td><strong>Kite (KITE)</strong></td><td>Los pagos viajan en USDC por otras cadenas; el token no está en el camino</td></tr>
+          <tr style="background:#24101c;"><td><strong style="color:#f472b6;">Irys (IRYS)</strong></td><td>Quema de comisiones + endowment; sin datos públicos de lo quemado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">🎢</div>
+      <div class="section-title">El squeeze de octubre — Un precio sin ancla</div>
+      <div class="section-tag">Mercado</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Fecha</th><th>Qué pasó</th><th>Precio</th></tr></thead>
+        <tbody>
+          <tr><td><strong>25 nov. 2025</strong></td><td>Lanzamiento del token y listados en Binance, Coinbase y otros exchanges</td><td><span class="status-pill pill-yellow">Alta volatilidad</span></td></tr>
+          <tr><td><strong>Nov. 2025</strong></td><td>Analistas detectan ~900 wallets de una sola entidad con cerca del 20% del airdrop; unas 500 envían tokens a Bitget</td><td><span class="status-pill pill-red">Presión vendedora</span></td></tr>
+          <tr><td><strong>18 oct. 2026</strong></td><td>Mínimo antes del squeeze</td><td><span class="status-pill pill-pk">~$0.0117</span></td></tr>
+          <tr style="background:#24101c;"><td><strong style="color:#f472b6;">23 oct. 2026</strong></td><td>Short squeeze: ~$21.4M en cortos liquidados, con Upbit (won) como principal mercado</td><td><span class="status-pill pill-green">Máximo $0.3148</span></td></tr>
+          <tr><td><strong>24 oct. 2026</strong></td><td>Cae ~74% en horas</td><td><span class="status-pill pill-red">~$0.086</span></td></tr>
+          <tr><td><strong>5 dic. 2026</strong></td><td>Nuevo mínimo histórico (CoinMarketCap)</td><td><span class="status-pill pill-red">$0.0098</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stats-grid" style="margin-top:16px;margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Open interest</div><div class="stat-value stat-orange">~$10.5M</div><div class="stat-sub">≈45% del Mcap</div></div>
+      <div class="stat-card"><div class="stat-label">Futuros / Spot</div><div class="stat-value stat-red">~14x</div><div class="stat-sub">Volumen 24h</div></div>
+      <div class="stat-card"><div class="stat-label">Liquidez / Mcap</div><div class="stat-value stat-red">~2%</div><div class="stat-sub">CoinMarketCap</div></div>
+      <div class="stat-card"><div class="stat-label">7 días</div><div class="stat-value stat-red">-13%</div><div class="stat-sub">CoinGecko</div></div>
+    </div>
+    <div class="note-box danger">
+      <strong>🔴 Cómo leerlo:</strong> el movimiento de octubre no vino de una noticia del proyecto, sino de posiciones apalancadas en un mercado con poco float. En cinco días el token se multiplicó por más de 20 y luego devolvió todo. Con un Mcap de ~$25M y futuros que mueven 14 veces el spot, el precio sigue dependiendo más de los derivados que del uso de la red.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">⚔</div>
+      <div class="section-title">Posicionamiento competitivo</div>
+      <div class="section-tag">Almacenamiento</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Proyecto</th><th>Enfoque</th><th>vs. IRYS</th></tr></thead>
+        <tbody>
+          <tr style="background:#24101c;"><td><strong style="color:#f472b6;">Irys (IRYS)</strong></td><td>Almacenamiento + ejecución en una L1</td><td>— Datos programables</td></tr>
+          <tr><td><strong>Arweave (AR)</strong></td><td>Almacenamiento permanente</td><td>Supply 100% distribuido; analizado por TokenFlow (6/10)</td></tr>
+          <tr><td><strong>Walrus (WAL)</strong></td><td>Almacenamiento sobre Sui</td><td>Mucho más uso medible; analizado por TokenFlow (5/10)</td></tr>
+          <tr><td><strong>Filecoin (FIL)</strong></td><td>Mercado de almacenamiento</td><td>Mayor escala, también analizado por TokenFlow</td></tr>
+          <tr><td><strong>0G</strong></td><td>Datos y disponibilidad para IA</td><td>Competidor directo en el relato de IA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>Posición de Irys:</strong> su diferencial es combinar datos y ejecución en la misma cadena. Es una idea atractiva para IA, pero todavía no hay métricas públicas de uso que permitan compararla con Walrus o Arweave. Mientras tanto, compite contra redes con más historial, más uso y supply más limpio.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-pk">⚖</div>
+      <div class="section-title">Argumentos alcistas vs. bajistas</div>
+      <div class="section-tag">Veredicto TokenFlow</div>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-bull">
+        <div class="verdict-title">🟢 Argumentos alcistas</div>
+        <div class="verdict-item">Extensión oficial del bloqueo: 44.1% del supply fuera del mercado hasta nov. 2027</div>
+        <div class="verdict-item">Mecanismo directo: quema de comisiones y endowment</div>
+        <div class="verdict-item">Equipo con historial en almacenamiento (Bundlr / Arweave)</div>
+        <div class="verdict-item">Tarifas en dólares, predecibles para los usuarios</div>
+        <div class="verdict-item">Mainnet activa y actualizaciones constantes (Cascade)</div>
+      </div>
+      <div class="verdict-card verdict-bear">
+        <div class="verdict-title">🔴 Argumentos bajistas</div>
+        <div class="verdict-item">39.9% del supply (Ecosistema + Fundación) sin calendario</div>
+        <div class="verdict-item">Emisión del 2% anual, sin supply máximo</div>
+        <div class="verdict-item">Sin datos públicos de comisiones ni de quema</div>
+        <div class="verdict-item">Blog y whitepaper difieren sobre la quema</div>
+        <div class="verdict-item">Airdrop concentrado y squeeze especulativo</div>
+        <div class="verdict-item">-96% desde el máximo, cerca del mínimo histórico</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <div class="final-title">TokenFlow AI · Veredicto Final</div>
+    <div class="final-score">
+      <div class="score-number">4.0</div>
+      <div>
+        <div class="score-label">Buena señal · Supply sin mapa</div>
+        <div class="score-sub">sobre 10 · Insiders comprometidos; el resto del supply y la quema, sin datos</div>
+      </div>
+    </div>
+    <div class="final-text">
+      Irys hizo lo que pocos proyectos hacen: su equipo y sus inversores aceptaron públicamente esperar un año más para vender, y los trackers ya reflejan el nuevo calendario. Es exactamente la transparencia que no pudimos confirmar en Kite. Además, el token tiene un mecanismo directo: las comisiones se queman y el almacenamiento permanente alimenta un fondo fuera de circulación.<br><br>
+      El problema es todo lo demás. Casi el 40% del supply, en manos del Ecosistema y la Fundación, no tiene calendario publicado. Hay una emisión del 2% anual y no hay supply máximo. La quema no se puede medir, y los dos documentos oficiales describen el destino de las tarifas de forma distinta. Y el precio, tras un squeeze de octubre que multiplicó el token por 20 y luego lo devolvió todo, sigue en manos de los derivados.<br><br>
+      Irys puntúa igual que Plume (4/10) y por encima de Gensyn y Kite: comparte con Gensyn un mecanismo sin datos, pero con un float mayor y un compromiso oficial de los insiders.<br><br>
+      <strong>¿Qué cambiaría el veredicto?</strong> Un calendario publicado para el Ecosistema y la Fundación, un panel público de comisiones y quemas, y una aclaración oficial sobre el destino de las tarifas de almacenamiento temporal.
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:20px;">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👁</div>
+      <div class="section-title">Qué vigilar en los próximos 30–90 días</div>
+      <div class="section-tag">Lista de Monitoreo</div>
+    </div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>Wallets del Ecosistema y la Fundación:</strong> son el 40% del supply sin calendario. Cualquier movimiento hacia exchanges es la señal clave.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-pk"></div><div class="watch-text"><strong>Datos de quema:</strong> un panel público de comisiones y tokens quemados permitiría medir el mecanismo.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Derivados:</strong> con un OI cercano al 45% del Mcap, nuevos squeezes en ambos sentidos son posibles.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-green"></div><div class="watch-text"><strong>Delegación de staking:</strong> Irys anunció que los holders podrán delegar, pero sin fecha. Sería un nuevo uso del token.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Trackers:</strong> comprobar que CoinGecko actualice el calendario; hoy aún muestra el desbloqueo del 25 de diciembre.</div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong style="color:#f472b6;">TokenFlow AI</strong> · Investigación de tokenómica AI, DePIN y RWA · Sin hype. Solo estructura.<br>
+  Fecha del análisis: 11 de diciembre de 2026 · Este análisis no constituye asesoramiento de inversión. DYOR.<br>
+  Fuentes: CoinGecko, CoinMarketCap, Tokenomist, anuncio de Irys en X (24 nov. 2026), blog y whitepaper de Irys, CoinMarketCal, Cryptopolitan, AMBCrypto, Tapbit, CMC AI<br>
+  <a href="https://t.me/TokenFlowAI">Únete en Telegram</a> · <a href="https://wa.me/?text=An%C3%A1lisis%20de%20Irys%20(%24IRYS)%20por%20TokenFlow%20AI%3A%20https%3A%2F%2Fbmisi70.github.io%2Ftokenflowai.github.io%2FTokenFlow_IRYS_Analisis_2026_ES.html">Compartir por WhatsApp</a>
+</div>
+
+</body>
+</html>
