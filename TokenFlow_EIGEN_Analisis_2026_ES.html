@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenFlow AI – Análisis EigenCloud (EIGEN) 2026</title>
+<meta name="description" content="Análisis tokenómico de EigenCloud ($EIGEN): la propuesta de inflación cero, la quema de 60M, el giro hacia la IA con Darkbloom y Yukon, los desbloqueos hasta 2027 y la captura de valor. Sin hype. Solo estructura.">
+<script data-goatcounter="https://tokenflowai.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'JetBrains Mono', monospace; background: #0a0e1a; color: #e2e8f0; line-height: 1.7; font-size: 14px; }
+
+  .header { background: linear-gradient(135deg, #0a0e1a 0%, #0e1833 50%, #0a0e1a 100%); border-bottom: 1px solid #1d4ed8; padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 200px; background: radial-gradient(ellipse, rgba(96,165,250,0.10) 0%, transparent 70%); pointer-events: none; }
+  .brand { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #60a5fa; margin-bottom: 14px; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; letter-spacing: -1px; }
+  .title span { color: #60a5fa; }
+  .subtitle { font-size: 12px; color: #64748b; margin-bottom: 22px; letter-spacing: 1px; }
+  .verdict-badge { display: inline-block; padding: 8px 24px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; font-family: 'JetBrains Mono', monospace; }
+  .badge-warning { background: #451a03; color: #fb923c; border-color: #9a3412; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 36px; }
+  .stat-card { background: #0d1525; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; text-align: center; }
+  .stat-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .stat-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+  .stat-bl { color: #60a5fa; }
+  .stat-green { color: #4ade80; }
+  .stat-yellow { color: #fbbf24; }
+  .stat-red { color: #f87171; }
+  .stat-orange { color: #fb923c; }
+
+  .section { background: #0d1525; border: 1px solid #1e293b; border-radius: 8px; padding: 26px; margin-bottom: 18px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+  .section-icon { width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .icon-blue { background: #1e3a5f; }
+  .icon-red { background: #450a0a; }
+  .icon-yellow { background: #422006; }
+  .icon-green { background: #052e16; }
+  .icon-bl { background: #172554; }
+  .section-title { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .section-tag { font-size: 10px; color: #475569; margin-left: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .concept-card { background: #0d1630; border: 1px solid #1e3a8a; border-radius: 6px; padding: 16px; }
+  .concept-card-title { font-size: 11px; color: #60a5fa; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .concept-card-text { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .table-wrap { overflow-x: auto; }
+  .alloc-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .alloc-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e293b; }
+  .alloc-table td { padding: 11px 12px; border-bottom: 1px solid #0f172a; font-size: 13px; vertical-align: middle; }
+  .alloc-table tr:last-child td { border-bottom: none; }
+  .alloc-table tr.stale td { color: #475569; }
+  .alloc-bar-wrap { background: #1e293b; border-radius: 2px; height: 5px; width: 90px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .alloc-bar { height: 5px; border-radius: 2px; display: block; }
+
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .pill-green { background: #052e16; color: #4ade80; }
+  .pill-yellow { background: #422006; color: #fbbf24; }
+  .pill-red { background: #450a0a; color: #f87171; }
+  .pill-bl { background: #172554; color: #bfdbfe; }
+
+  .pressure-meter { margin: 14px 0; }
+  .meter-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .meter-bar-wrap { background: #1e293b; border-radius: 3px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 10px; border-radius: 3px; }
+  .meter-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .meter-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+  .meter-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .meter-yellow { background: linear-gradient(90deg, #ca8a04, #fbbf24); }
+  .meter-bl { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+  .meter-footer { display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 4px; gap: 8px; }
+
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .verdict-card { border-radius: 6px; padding: 20px; }
+  .verdict-bull { background: #052e16; border: 1px solid #166534; }
+  .verdict-bear { background: #450a0a; border: 1px solid #7f1d1d; }
+  .verdict-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .verdict-bull .verdict-title { color: #4ade80; }
+  .verdict-bear .verdict-title { color: #f87171; }
+  .verdict-item { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; padding-left: 18px; position: relative; line-height: 1.5; }
+  .verdict-item::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .verdict-bull .verdict-item::before { color: #4ade80; }
+  .verdict-bear .verdict-item::before { color: #f87171; }
+
+  .final-verdict { background: linear-gradient(135deg, #0e1833, #0f172a); border: 1px solid #1d4ed8; border-radius: 8px; padding: 30px; margin-top: 8px; }
+  .final-title { font-size: 11px; color: #60a5fa; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; font-weight: 700; }
+  .final-score { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .score-number { font-size: 68px; font-weight: 900; color: #fbbf24; line-height: 1; }
+  .score-label { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .score-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .final-text { font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+
+  .watch-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .watch-item:last-child { border-bottom: none; }
+  .watch-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-bl { background: #60a5fa; }
+  .watch-text { color: #cbd5e1; }
+  .watch-text strong { color: #f8fafc; }
+
+  .note-box { background: #080e1f; border-left: 3px solid #60a5fa; border-radius: 0 6px 6px 0; padding: 14px 16px; font-size: 12px; color: #94a3b8; margin: 14px 0; line-height: 1.8; }
+  .note-box.warning { border-left-color: #f59e0b; background: #0d1105; }
+  .note-box.danger { border-left-color: #ef4444; background: #0d0808; }
+  .note-box.success { border-left-color: #22c55e; background: #050f05; }
+  .note-box strong { color: #e2e8f0; }
+
+  .footer { text-align: center; padding: 28px; color: #334155; font-size: 11px; border-top: 1px solid #1e293b; margin-top: 36px; letter-spacing: 0.5px; line-height: 2; }
+  .footer a { color: #60a5fa; }
+
+  @media (max-width: 600px) {
+    .verdict-grid, .concept-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-number { font-size: 52px; }
+    .title { font-size: 28px; }
+    .final-score { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">🔵 TokenFlow AI · Investigación de Tokenómica AI</div>
+  <div class="title">EigenCloud · <span>EIGEN</span></div>
+  <div class="subtitle">Análisis completo — Inflación cero propuesta y un giro hacia la IA dos años después del máximo · 18 de diciembre de 2026</div>
+  <div class="verdict-badge badge-warning">⚠ Propuesta de inflación cero · Desbloqueos hasta 2027 · Vínculo con la IA sin cifras</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Precio (USD)</div><div class="stat-value stat-bl">~$0.073</div><div class="stat-sub">17 dic. · banda $0.072–0.074</div></div>
+    <div class="stat-card"><div class="stat-label">Cap. de Mercado</div><div class="stat-value">$77–79M</div><div class="stat-sub">CoinGecko / DefiLlama</div></div>
+    <div class="stat-card"><div class="stat-label">FDV</div><div class="stat-value">~$136M</div><div class="stat-sub">Mcap/FDV = 57%</div></div>
+    <div class="stat-card"><div class="stat-label">Desde ATH</div><div class="stat-value stat-red">-98.7%</div><div class="stat-sub">ATH: $5.65 (17 dic. 2024)</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro Circ.</div><div class="stat-value">~1,070M</div><div class="stat-sub">de ~1,875M en total</div></div>
+    <div class="stat-card"><div class="stat-label">Emisión anual hoy</div><div class="stat-value stat-orange">122.9M</div><div class="stat-sub">~6.6% · propuesta: 0</div></div>
+    <div class="stat-card"><div class="stat-label">Desbloqueo mensual</div><div class="stat-value stat-red">~36.8M</div><div class="stat-sub">Hasta sept.–oct. 2027</div></div>
+    <div class="stat-card"><div class="stat-label">TVL</div><div class="stat-value stat-red">~$3,070M</div><div class="stat-sub">Máximo: +$20,000M</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-bl">🔁</div>
+      <div class="section-title">¿Qué es EigenCloud? — Del restaking a la IA</div>
+      <div class="section-tag">Restaking / AI</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:18px;">EigenLayer nació en Ethereum para el "restaking": permitir que el ETH en staking se reutilice para asegurar otros servicios (llamados AVS) a cambio de recompensas adicionales. Fue uno de los grandes temas de 2024, con más de $20,000M depositados. El token EIGEN se hizo transferible en septiembre de 2024 y en diciembre de ese año llegó a $5.65. En junio de 2025, con $70M nuevos de a16z, la marca pasó a EigenCloud, una "nube verificable" para IA. Y el 17 de diciembre de 2026, Eigen Labs propuso dar otro paso: concentrarse en dos productos de IA y dejar EigenLayer en modo mantenimiento.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-card-title">EigenLayer</div>
+        <div class="concept-card-text">El protocolo de restaking. Sigue funcionando, pero Eigen Labs propone limitar su trabajo a seguridad y mantenimiento.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Darkbloom</div>
+        <div class="concept-card-text">Mercado de cómputo distribuido para inferencia de IA, en beta pública y con colaboración de AMD.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Yukon</div>
+        <div class="concept-card-text">Plataforma donde investigadores trabajan con agentes de IA en matemáticas, criptografía y rendimiento de modelos.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Contrato de comisiones</div>
+        <div class="concept-card-text">Creado con ELIP-12 (dic. 2025): acumula comisiones que pueden usarse para recomprar EIGEN.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🔑 Contexto de la serie:</strong> en Kite, el producto abandonó la cadena para la que se creó el token. En EigenCloud pasa algo parecido a mayor escala: la empresa cambia de negocio y promete que el token seguirá conectado al nuevo. La pregunta es la de siempre: ¿cómo llega el valor al token?
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">🛑</div>
+      <div class="section-title">Las propuestas del 17 de diciembre</div>
+      <div class="section-tag">Gobernanza</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Propuesta / cambio</th><th>Qué hace</th><th>Efecto para EIGEN</th></tr></thead>
+        <tbody>
+          <tr style="background:#0d1630;"><td><strong style="color:#60a5fa;">ELIP-21</strong></td><td>Emisión programática de EIGEN a cero; objetivo: 1 de febrero de 2027</td><td><span class="status-pill pill-green">Fin de la inflación</span></td></tr>
+          <tr><td><strong>Quema</strong></td><td>~60M EIGEN del Comité de Incentivos se eliminan del supply</td><td><span class="status-pill pill-green">-60M tokens</span></td></tr>
+          <tr><td><strong>ELIP-20</strong></td><td>EigenLayer "autoservicio": los desarrolladores construyen sin depender del software de Eigen Labs</td><td><span class="status-pill pill-yellow">Menos soporte</span></td></tr>
+          <tr><td><strong>ELIP-22</strong></td><td>Retira la infraestructura de procesamiento de recompensas, tras publicar un registro final</td><td><span class="status-pill pill-yellow">Cierre ordenado</span></td></tr>
+          <tr><td><strong>EigenDA</strong></td><td>Se cierra; los clientes migran en el primer trimestre de 2027</td><td><span class="status-pill pill-red">Menos uso</span></td></tr>
+          <tr><td><strong>EigenAI y EigenVerify</strong></td><td>Discontinuados; EigenCompute sigue y podría integrarse en Darkbloom</td><td><span class="status-pill pill-red">Menos productos</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box success" style="margin-top:14px;">
+      <strong>🟢 El recorte es real y grande:</strong> hoy se emiten 122.9M EIGEN al año (~6.6% del supply), pero solo 17.6M llegan a stakers y operadores. La inflación cero eliminaría ese flujo, y la quema de ~60M equivale a más del 5% del circulante actual. Volver a emitir exigiría una nueva propuesta y la aprobación del Protocol Council.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Todavía son propuestas:</strong> ELIP-20 y ELIP-21 se abrieron a comentarios públicos en el foro de EigenLayer el 17 de diciembre. Hasta que se aprueben y se ejecuten, la inflación sigue. Y los calendarios de desbloqueo no cambian.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📉</div>
+      <div class="section-title">El negocio original — De $20,000M a $3,070M</div>
+      <div class="section-tag">Restaking</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">TVL máximo</div><div class="stat-value">+$20,000M</div><div class="stat-sub">Junio 2024</div></div>
+      <div class="stat-card"><div class="stat-label">TVL hoy</div><div class="stat-value stat-red">~$3,070M</div><div class="stat-sub">DefiLlama</div></div>
+      <div class="stat-card"><div class="stat-label">Comisiones 30 días</div><div class="stat-value stat-red">~$153K</div><div class="stat-sub">Del protocolo</div></div>
+      <div class="stat-card"><div class="stat-label">Cola de retiro</div><div class="stat-value stat-orange">1.69M ETH</div><div class="stat-sub">Según The Block</div></div>
+    </div>
+    <div class="pressure-meter">
+      <div class="meter-label">TVL actual vs. máximo de 2024</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:15%;"></div></div>
+      <div class="meter-footer"><span>0</span><span style="color:#f87171;">🔴 ~15% del máximo</span><span>Máximo</span></div>
+    </div>
+    <div class="note-box danger" style="margin-top:14px;">
+      <strong>🔴 Por qué la empresa cambia de rumbo:</strong> el restaking no generó los ingresos esperados. Las recompensas de los stakers venían sobre todo de la emisión de tokens, no de comisiones reales. En marzo se recortaron los incentivos y en julio terminaron las recompensas automáticas en EIGEN para los stakers de ETH. Hoy las comisiones del protocolo rondan $153K al mes, frente a un TVL de más de $3,000M.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📊</div>
+      <div class="section-title">Estructura del suministro</div>
+      <div class="section-tag">Supply Analysis</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Categoría</th><th>% Supply</th><th>Calendario</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Inversores</strong></td><td>29.5% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:100%;background:#ef4444;"></div></div></td><td style="color:#f87171;">⚠ 4% al mes desde sept. 2025; completo en sept.–oct. 2027</td></tr>
+          <tr><td><strong>Primeros colaboradores</strong></td><td>25.5% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:86%;background:#f87171;"></div></div></td><td style="color:#f87171;">⚠ Mismo calendario que inversores</td></tr>
+          <tr><td><strong>Iniciativas de la comunidad</strong></td><td>15% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:51%;background:#60a5fa;"></div></div></td><td>Uso plurianual, sin calendario fijo</td></tr>
+          <tr><td><strong>I+D y ecosistema</strong></td><td>15% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:51%;background:#60a5fa;"></div></div></td><td>Uso plurianual, sin calendario fijo</td></tr>
+          <tr><td><strong>Stakedrops</strong></td><td>15% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:51%;background:#4ade80;"></div></div></td><td>Distribuidos por temporadas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:20px;">
+      <div class="meter-label">Mcap/FDV — comparativa con tokens analizados por TokenFlow AI</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Maple (SYRUP)</span><span>92%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:92%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Pyth (PYTH)</span><span>79%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:79%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Plume (PLUME)</span><span>68%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:68%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#60a5fa;font-weight:700;margin-bottom:3px;"><span>EigenCloud (EIGEN)</span><span>57% ⚠</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-bl" style="width:57%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Walrus (WAL)</span><span>52%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:52%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>DoubleZero (2Z)</span><span>35%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:35%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kite (KITE)</span><span>24–29%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:27%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kaito (KAITO)</span><span>24%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:24%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Irys (IRYS)</span><span>20–26%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:23%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Gensyn (AI)</span><span>13%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:13%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="pressure-meter">
+      <div class="meter-label">Desbloqueo mensual de inversores y colaboradores vs. circulante</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:3.4%;"></div></div>
+      <div class="meter-footer"><span>0%</span><span style="color:#fb923c;">🟠 ~36.8M EIGEN ≈ 3.4% del circulante cada mes</span><span>100%</span></div>
+    </div>
+
+    <div class="note-box warning">
+      <strong>⚠ El calendario:</strong> el próximo desbloqueo es el 1 de enero de 2027: ~36.8M EIGEN (unos $2.7M), 19.75M para inversores y 17.07M para colaboradores. Quedan unas diez liberaciones similares hasta septiembre–octubre de 2027, cerca de 370M EIGEN en total, más de un tercio del circulante actual.
+    </div>
+    <div class="note-box">
+      <strong>📌 Nota sobre los datos:</strong> el supply no tiene máximo: Tokenomist y CoinGecko lo marcan como ilimitado por la emisión programática. Si se aprueba ELIP-21, esa emisión se detendría y el supply total quedaría fijo, salvo nuevas propuestas. Los precios de 30 días difieren mucho según la fuente y la fecha de corte, por eso no los usamos.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">💰</div>
+      <div class="section-title">Captura de valor — Un contrato sin cifras</div>
+      <div class="section-tag">Mecanismo</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Desde diciembre de 2025 (ELIP-12) existe un contrato de comisiones: recibe un 20% de las recompensas de AVS con stake subsidiado y las comisiones de los servicios de EigenCloud, y el Comité de Incentivos puede usarlo para recomprar EIGEN. Ahora Eigen Labs dice que los ingresos de Darkbloom y Yukon podrían financiar recompras a través de ese contrato. Pero no hay presupuesto, calendario ni ingresos publicados de los nuevos productos, y no se aclaró si las recompras serán automáticas.</p>
+    <div class="pressure-meter">
+      <div class="meter-label">Vínculo entre los productos de IA y el token</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:30%;"></div></div>
+      <div class="meter-footer"><span>Ninguno</span><span style="color:#fb923c;">🟠 Contrato existente; ingresos y reglas sin publicar</span><span>Directo</span></div>
+    </div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ La frase clave:</strong> según Sreeram Kannan, CEO de Eigen Labs, "nuestra ambición para EIGEN es que sea un token conectado económicamente a dos plataformas de IA a hiperescala". Es una ambición, no todavía un mecanismo con números. Las comisiones del contrato "pueden ser dirigidas por el protocolo", pero hoy no hay datos públicos de recompras.
+    </div>
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="alloc-table">
+        <thead><tr><th>Protocolo</th><th>Cómo llega el valor al token</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Maple (SYRUP)</strong></td><td>10–30% de los ingresos a recompras</td></tr>
+          <tr><td><strong>Pyth (PYTH)</strong></td><td>100% de los ingresos de productos a recompras</td></tr>
+          <tr><td><strong>Centrifuge (CFG)</strong></td><td>El valor pasa a acciones de la empresa</td></tr>
+          <tr><td><strong>Plume (PLUME)</strong></td><td>Gas y staking; las licencias quedan en la empresa</td></tr>
+          <tr><td><strong>Gensyn (AI)</strong></td><td>0.5% del volumen de Delphi a recompras; 70% se quema, sin datos públicos</td></tr>
+          <tr><td><strong>Kite (KITE)</strong></td><td>Los pagos viajan en USDC por otras cadenas; el token no está en el camino</td></tr>
+          <tr><td><strong>Irys (IRYS)</strong></td><td>Quema de comisiones + endowment; sin datos públicos</td></tr>
+          <tr style="background:#0d1630;"><td><strong style="color:#60a5fa;">EigenCloud (EIGEN)</strong></td><td>Inflación cero propuesta; recompras con ingresos de IA, sin presupuesto ni calendario</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-bl">🖥</div>
+      <div class="section-title">Los nuevos productos — Darkbloom y Yukon</div>
+      <div class="section-tag">AI</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Producto</th><th>Qué hay hasta ahora</th><th>Lo que falta</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Darkbloom</strong></td><td>Más de 1.6 billones de tokens de IA y 500M de solicitudes en su alfa de seis meses; inferencia de pago en más de una docena de modelos abiertos vía OpenRouter; colaboración con AMD; beta pública desde el 17 dic.</td><td>Ingresos, márgenes y número de clientes</td></tr>
+          <tr><td><strong>Yukon</strong></td><td>Lanzado en agosto; usuarios en Stanford, Princeton, CMU, MIT y la Ethereum Foundation, entre otros</td><td>Modelo de negocio e ingresos</td></tr>
+          <tr><td><strong>Planes 2027</strong></td><td>Demo en CES en enero, miles de máquinas a inicios de 2027 y 100x de volumen de inferencia en 2027</td><td>Metas, no resultados</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>📌 Contexto del equipo:</strong> no hay despidos previstos y ambos equipos están contratando. En julio de 2025, Eigen Labs despidió a cerca del 25% de su plantilla. a16z invirtió $100M en 2024 y compró $70M en EIGEN en junio de 2025.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">⚔</div>
+      <div class="section-title">Posicionamiento competitivo</div>
+      <div class="section-tag">Cómputo de IA</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Proyecto</th><th>Enfoque</th><th>vs. EIGEN</th></tr></thead>
+        <tbody>
+          <tr style="background:#0d1630;"><td><strong style="color:#60a5fa;">EigenCloud (EIGEN)</strong></td><td>Darkbloom: inferencia distribuida</td><td>— Respaldo de a16z y AMD</td></tr>
+          <tr><td><strong>io.net (IO)</strong></td><td>Mercado de GPU</td><td>Analizado por TokenFlow; su token sí está en el pago</td></tr>
+          <tr><td><strong>Akash (AKT)</strong></td><td>Nube descentralizada</td><td>Analizado por TokenFlow; ingresos medibles</td></tr>
+          <tr><td><strong>Chutes</strong></td><td>Inferencia de IA en Bittensor</td><td>Analizado por TokenFlow</td></tr>
+          <tr><td><strong>Symbiotic / Karak</strong></td><td>Restaking</td><td>Competidores del negocio que EigenLayer deja en mantenimiento</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>Posición de EigenCloud:</strong> Darkbloom entra en un mercado de inferencia descentralizada que ya tiene competidores con tokens en el flujo de pago. La ventaja de Eigen es su equipo, su financiación y la colaboración con AMD. La desventaja es que llega tarde y que, por ahora, EIGEN no participa directamente en los pagos de Darkbloom.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📉</div>
+      <div class="section-title">Estructura del precio</div>
+      <div class="section-tag">Mercado</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Open interest</div><div class="stat-value stat-orange">~$28.4M</div><div class="stat-sub">≈37% del Mcap</div></div>
+      <div class="stat-card"><div class="stat-label">Futuros / Spot</div><div class="stat-value stat-red">~44x</div><div class="stat-sub">Volumen 24h</div></div>
+      <div class="stat-card"><div class="stat-label">24 horas</div><div class="stat-value stat-bl">+16%</div><div class="stat-sub">Tras el anuncio</div></div>
+      <div class="stat-card"><div class="stat-label">Mcap / TVL</div><div class="stat-value">0.03</div><div class="stat-sub">CoinGecko</div></div>
+    </div>
+    <div class="pressure-meter"><div class="meter-label">Recorrido desde ATH ($5.65)</div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:98.7%;"></div></div><div class="meter-footer"><span>ATH</span><span style="color:#f87171;">🔴 -98.7%, cerca del mínimo histórico ($0.061)</span><span>ATL</span></div></div>
+    <div class="note-box warning" style="margin-top:14px;">
+      Los futuros mueven unas 44 veces el volumen spot, una de las proporciones más altas de la serie. El +16% de las últimas 24 horas puede reflejar el anuncio, pero con este peso de los derivados, el precio de corto plazo depende más del posicionamiento que de los fundamentos.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-bl">⚖</div>
+      <div class="section-title">Argumentos alcistas vs. bajistas</div>
+      <div class="section-tag">Veredicto TokenFlow</div>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-bull">
+        <div class="verdict-title">🟢 Argumentos alcistas</div>
+        <div class="verdict-item">Propuesta de inflación cero: -122.9M EIGEN al año</div>
+        <div class="verdict-item">Quema de ~60M EIGEN</div>
+        <div class="verdict-item">Mcap/FDV del 57% y desbloqueos que terminan en 2027</div>
+        <div class="verdict-item">Contrato de comisiones para recompras ya creado</div>
+        <div class="verdict-item">Equipo financiado (a16z) y sin despidos previstos</div>
+      </div>
+      <div class="verdict-card verdict-bear">
+        <div class="verdict-title">🔴 Argumentos bajistas</div>
+        <div class="verdict-item">El token pierde el negocio que aseguraba</div>
+        <div class="verdict-item">Ingresos de Darkbloom y Yukon no publicados</div>
+        <div class="verdict-item">Recompras sin presupuesto, calendario ni reglas</div>
+        <div class="verdict-item">~370M EIGEN por desbloquear hasta 2027</div>
+        <div class="verdict-item">TVL -85% y comisiones de ~$153K al mes</div>
+        <div class="verdict-item">Futuros ~44x el spot; -98.7% desde el máximo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <div class="final-title">TokenFlow AI · Veredicto Final</div>
+    <div class="final-score">
+      <div class="score-number">4.0</div>
+      <div>
+        <div class="score-label">Inflación cortada · Valor por demostrar</div>
+        <div class="score-sub">sobre 10 · Un paso concreto en el supply; el vínculo con la IA, todavía una promesa</div>
+      </div>
+    </div>
+    <div class="final-text">
+      Dos años después de su máximo, EIGEN recibe la propuesta más concreta para su supply desde el lanzamiento: inflación cero desde el 1 de febrero y una quema de ~60M tokens. Si se aprueba, el token deja de diluirse por emisión y solo quedan los desbloqueos de inversores y colaboradores, que terminan en 2027.<br><br>
+      El problema es el otro lado de la ecuación. EIGEN se creó para asegurar el restaking de EigenLayer, y ese negocio pasa a modo mantenimiento: TVL un 85% por debajo del máximo, comisiones de ~$153K al mes, EigenDA cerrado. El nuevo negocio, Darkbloom y Yukon, tiene tracción técnica, pero sin ingresos publicados. Y el puente hacia el token, las recompras, no tiene presupuesto ni calendario.<br><br>
+      En la serie, EigenCloud se parece a Kite: la empresa cambia de dirección y el token tiene que encontrar su lugar. La diferencia es que aquí sí hay un contrato de recompras y un recorte de inflación sobre la mesa. Por eso puntúa por encima de Kite e igual que Irys y Plume.<br><br>
+      <strong>¿Qué cambiaría el veredicto?</strong> La aprobación y ejecución de ELIP-21 y de la quema, la publicación de ingresos de Darkbloom y Yukon, y reglas públicas para las recompras: qué porcentaje, con qué frecuencia y con datos verificables.
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:20px;">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👁</div>
+      <div class="section-title">Qué vigilar en los próximos 30–90 días</div>
+      <div class="section-tag">Lista de Monitoreo</div>
+    </div>
+    <div class="watch-item"><div class="watch-dot dot-bl"></div><div class="watch-text"><strong>Votación de ELIP-21 y ELIP-20:</strong> comentarios en el foro y decisión del Protocol Council. Objetivo: inflación cero el 1 de febrero.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-green"></div><div class="watch-text"><strong>Quema de ~60M EIGEN:</strong> debe poder verificarse en la cadena.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>1 de enero:</strong> próximo desbloqueo de ~36.8M EIGEN para inversores y colaboradores.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>CES (enero):</strong> demo de Darkbloom con AMD. Ver si llegan cifras de uso o ingresos.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Contrato de comisiones:</strong> cualquier recompra registrada sería la primera prueba real del vínculo entre la IA y el token.</div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong style="color:#60a5fa;">TokenFlow AI</strong> · Investigación de tokenómica AI, DePIN y RWA · Sin hype. Solo estructura.<br>
+  Fecha del análisis: 18 de diciembre de 2026 · Este análisis no constituye asesoramiento de inversión. DYOR.<br>
+  Fuentes: CoinGecko, DefiLlama, Tokenomist, The Block, crypto.news, BlockBeats/KuCoin, Eigen Foundation (docs y blog), Blockworks, Messari, CoinAlertNews<br>
+  <a href="https://t.me/TokenFlowAI">Únete en Telegram</a> · <a href="https://wa.me/?text=An%C3%A1lisis%20de%20EigenCloud%20(%24EIGEN)%20por%20TokenFlow%20AI%3A%20https%3A%2F%2Fbmisi70.github.io%2Ftokenflowai.github.io%2FTokenFlow_EIGEN_Analisis_2026_ES.html">Compartir por WhatsApp</a>
+</div>
+
+</body>
+</html>
