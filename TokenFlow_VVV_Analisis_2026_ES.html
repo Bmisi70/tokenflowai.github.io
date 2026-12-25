@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenFlow AI – Análisis Venice (VVV) 2026</title>
+<meta name="description" content="Análisis tokenómico de Venice ($VVV): ingresos reales, quemas verificables y emisiones a la baja, frente a un token sin derechos sobre la empresa, control centralizado y un precio que subió más de 1,800% en 2026. Sin hype. Solo estructura.">
+<script data-goatcounter="https://tokenflowai.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'JetBrains Mono', monospace; background: #0a0e1a; color: #e2e8f0; line-height: 1.7; font-size: 14px; }
+
+  .header { background: linear-gradient(135deg, #0a0e1a 0%, #22140b 50%, #0a0e1a 100%); border-bottom: 1px solid #c2410c; padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 200px; background: radial-gradient(ellipse, rgba(249,115,22,0.10) 0%, transparent 70%); pointer-events: none; }
+  .brand { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #fdba74; margin-bottom: 14px; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; letter-spacing: -1px; }
+  .title span { color: #fdba74; }
+  .subtitle { font-size: 12px; color: #64748b; margin-bottom: 22px; letter-spacing: 1px; }
+  .verdict-badge { display: inline-block; padding: 8px 24px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; font-family: 'JetBrains Mono', monospace; }
+  .badge-warning { background: #451a03; color: #fb923c; border-color: #9a3412; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 36px; }
+  .stat-card { background: #0d1525; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; text-align: center; }
+  .stat-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .stat-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+  .stat-co { color: #fdba74; }
+  .stat-green { color: #4ade80; }
+  .stat-yellow { color: #fbbf24; }
+  .stat-red { color: #f87171; }
+  .stat-orange { color: #fb923c; }
+
+  .section { background: #0d1525; border: 1px solid #1e293b; border-radius: 8px; padding: 26px; margin-bottom: 18px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+  .section-icon { width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .icon-blue { background: #1e3a5f; }
+  .icon-red { background: #450a0a; }
+  .icon-yellow { background: #422006; }
+  .icon-green { background: #052e16; }
+  .icon-co { background: #431407; }
+  .section-title { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .section-tag { font-size: 10px; color: #475569; margin-left: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .concept-card { background: #1f120a; border: 1px solid #7c2d12; border-radius: 6px; padding: 16px; }
+  .concept-card-title { font-size: 11px; color: #fdba74; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .concept-card-text { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .table-wrap { overflow-x: auto; }
+  .alloc-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .alloc-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e293b; }
+  .alloc-table td { padding: 11px 12px; border-bottom: 1px solid #0f172a; font-size: 13px; vertical-align: middle; }
+  .alloc-table tr:last-child td { border-bottom: none; }
+  .alloc-table tr.stale td { color: #475569; }
+  .alloc-bar-wrap { background: #1e293b; border-radius: 2px; height: 5px; width: 90px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .alloc-bar { height: 5px; border-radius: 2px; display: block; }
+
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .pill-green { background: #052e16; color: #4ade80; }
+  .pill-yellow { background: #422006; color: #fbbf24; }
+  .pill-red { background: #450a0a; color: #f87171; }
+  .pill-co { background: #431407; color: #ffedd5; }
+
+  .pressure-meter { margin: 14px 0; }
+  .meter-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .meter-bar-wrap { background: #1e293b; border-radius: 3px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 10px; border-radius: 3px; }
+  .meter-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .meter-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+  .meter-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .meter-yellow { background: linear-gradient(90deg, #ca8a04, #fbbf24); }
+  .meter-co { background: linear-gradient(90deg, #c2410c, #fdba74); }
+  .meter-footer { display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 4px; gap: 8px; }
+
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .verdict-card { border-radius: 6px; padding: 20px; }
+  .verdict-bull { background: #052e16; border: 1px solid #166534; }
+  .verdict-bear { background: #450a0a; border: 1px solid #7f1d1d; }
+  .verdict-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .verdict-bull .verdict-title { color: #4ade80; }
+  .verdict-bear .verdict-title { color: #f87171; }
+  .verdict-item { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; padding-left: 18px; position: relative; line-height: 1.5; }
+  .verdict-item::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .verdict-bull .verdict-item::before { color: #4ade80; }
+  .verdict-bear .verdict-item::before { color: #f87171; }
+
+  .final-verdict { background: linear-gradient(135deg, #22140b, #0f172a); border: 1px solid #c2410c; border-radius: 8px; padding: 30px; margin-top: 8px; }
+  .final-title { font-size: 11px; color: #fdba74; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; font-weight: 700; }
+  .final-score { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .score-number { font-size: 68px; font-weight: 900; color: #fbbf24; line-height: 1; }
+  .score-label { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .score-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .final-text { font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+
+  .watch-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .watch-item:last-child { border-bottom: none; }
+  .watch-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-co { background: #fdba74; }
+  .watch-text { color: #cbd5e1; }
+  .watch-text strong { color: #f8fafc; }
+
+  .note-box { background: #140b05; border-left: 3px solid #fdba74; border-radius: 0 6px 6px 0; padding: 14px 16px; font-size: 12px; color: #94a3b8; margin: 14px 0; line-height: 1.8; }
+  .note-box.warning { border-left-color: #f59e0b; background: #0d1105; }
+  .note-box.danger { border-left-color: #ef4444; background: #0d0808; }
+  .note-box.success { border-left-color: #22c55e; background: #050f05; }
+  .note-box strong { color: #e2e8f0; }
+
+  .footer { text-align: center; padding: 28px; color: #334155; font-size: 11px; border-top: 1px solid #1e293b; margin-top: 36px; letter-spacing: 0.5px; line-height: 2; }
+  .footer a { color: #fdba74; }
+
+  @media (max-width: 600px) {
+    .verdict-grid, .concept-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-number { font-size: 52px; }
+    .title { font-size: 28px; }
+    .final-score { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">🔵 TokenFlow AI · Investigación de Tokenómica AI</div>
+  <div class="title">Venice · <span>VVV</span></div>
+  <div class="subtitle">Análisis completo — El primer token de la serie con quemas medibles, y un precio que ya lo sabe · 25 de diciembre de 2026</div>
+  <div class="verdict-badge badge-warning">⚠ Ingresos reales · Quemas verificables · Token sin derechos sobre la empresa · Precio en máximos</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Precio (USD)</div><div class="stat-value stat-co">~$33</div><div class="stat-sub">25 dic. · CoinGecko</div></div>
+    <div class="stat-card"><div class="stat-label">Cap. de Mercado</div><div class="stat-value">~$1,640M</div><div class="stat-sub">#47 · CoinGecko</div></div>
+    <div class="stat-card"><div class="stat-label">FDV</div><div class="stat-value stat-orange">~$2,690M</div><div class="stat-sub">Mcap/FDV = 61%</div></div>
+    <div class="stat-card"><div class="stat-label">En 2026</div><div class="stat-value stat-green">+1,870%</div><div class="stat-sub">Hasta el 23 dic. (TokenPost)</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro Circ.</div><div class="stat-value">~49.7M</div><div class="stat-sub">Total: ~81.4M · sin máximo</div></div>
+    <div class="stat-card"><div class="stat-label">Emisión anual</div><div class="stat-value stat-green">2M → 1M</div><div class="stat-sub">Desde 14M en el lanzamiento</div></div>
+    <div class="stat-card"><div class="stat-label">Quemado en noviembre</div><div class="stat-value stat-orange">~54K</div><div class="stat-sub">vs. ~167K emitidos al mes</div></div>
+    <div class="stat-card"><div class="stat-label">Ingresos (run-rate)</div><div class="stat-value stat-green">+$70M</div><div class="stat-sub">Anualizados, según reportes</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-co">🔑</div>
+      <div class="section-title">¿Qué es Venice? — IA privada con un token de acceso</div>
+      <div class="section-tag">AI / Base</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Venice.ai es una plataforma de inteligencia artificial centrada en la privacidad y en modelos sin censura, fundada por Erik Voorhees (fundador de ShapeShift). Funciona como un servicio normal, con suscripción Pro y una API para desarrolladores, y además tiene un token en la red Base, VVV, lanzado el 27 de enero de 2025 con un airdrop. VVV no da derechos de gobierno ni sobre la empresa: su función es el staking y, a través de él, el acceso a la capacidad de cómputo de la plataforma.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-card-title">Staking de VVV</div>
+        <div class="concept-card-text">El 100% de la emisión nueva va a los stakers como rendimiento (~6% anual el 9 de diciembre). No hay parte para el equipo.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">DIEM</div>
+        <div class="concept-card-text">Se acuña bloqueando VVV en staking. Cada DIEM en staking da $1 al día de crédito de API, para siempre. Venice se queda el 20% del rendimiento de ese VVV.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Quema por uso</div>
+        <div class="concept-card-text">$5 de cada $100 en créditos de API, y $5 o $10 de las suscripciones Pro+ y Max, compran y queman VVV.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Quema discrecional</div>
+        <div class="concept-card-text">Cada mes, la empresa usa parte de sus ingresos para comprar y quemar VVV. Siete récords mensuales seguidos desde junio.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🔑 Contexto de la serie:</strong> en las últimas semanas, casi todos los tokens tenían un mecanismo sin datos (Gensyn, Irys) o una promesa sin cifras (EigenCloud). Venice es el caso contrario: ingresos reales, quemas que se pueden verificar en la cadena y emisiones que bajan mes a mes. La pregunta cambia: no es si el mecanismo existe, sino si el precio ya lo descuenta.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">🔥</div>
+      <div class="section-title">Quema vs. emisión — Los números reales</div>
+      <div class="section-tag">Mecanismo</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Fecha</th><th>Emisión anual</th><th>Cambio</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ene. 2025 (lanzamiento)</strong></td><td>14M VVV</td><td><span class="status-pill pill-red">Punto de partida</span></td></tr>
+          <tr><td><strong>2025</strong></td><td>14M → 10M → 8M</td><td><span class="status-pill pill-yellow">Recortes</span></td></tr>
+          <tr><td><strong>Feb.–jul. 2026</strong></td><td>8M → 6M → 4M → 3M</td><td><span class="status-pill pill-yellow">Recortes mensuales</span></td></tr>
+          <tr><td><strong>1 oct. 2026</strong></td><td>2.5M → 2M</td><td><span class="status-pill pill-green">Visible en la cadena</span></td></tr>
+          <tr style="background:#1f120a;"><td><strong style="color:#fdba74;">5 ene. / 5 feb. / 5 mar. 2027</strong></td><td>1.8M → 1.5M → 1M</td><td><span class="status-pill pill-co">-93% desde el lanzamiento</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:18px;">
+      <div class="meter-label">Quemado en noviembre vs. emitido al mes</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:32%;"></div></div>
+      <div class="meter-footer"><span>0</span><span style="color:#fb923c;">🟠 ~54K quemados vs. ~167K emitidos ≈ 32%</span><span>Emisión</span></div>
+    </div>
+    <div class="pressure-meter">
+      <div class="meter-label">Mismo nivel de quema vs. emisión de marzo de 2027 (~83K al mes)</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:65%;"></div></div>
+      <div class="meter-footer"><span>0</span><span style="color:#4ade80;">🟢 ≈ 65%: más cerca del equilibrio</span><span>Emisión</span></div>
+    </div>
+
+    <div class="note-box success" style="margin-top:14px;">
+      <strong>🟢 Lo que sí se puede medir:</strong> las quemas son públicas en Base. El 7 de diciembre, Venice quemó 22,127 VVV (~$535,000), su séptimo récord mensual seguido. En noviembre, sumando los tres canales (discrecional, suscripciones y créditos de API), se quemaron ~54,000 VVV. Y desde el lanzamiento se han quemado más de 33.9M VVV, la mayor parte del airdrop no reclamado en marzo de 2025.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Pero todavía no es deflacionario:</strong> con ~167,000 VVV emitidos al mes, la quema de noviembre cubrió alrededor de un tercio. Incluso con la emisión de marzo de 2027 (~83,000 al mes), las quemas de noviembre no alcanzarían. Además, el recorte anunciado el 9 de diciembre todavía no estaba en el contrato de staking ese día, que seguía emitiendo exactamente 2M al año.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">🏢</div>
+      <div class="section-title">La empresa y el token — Dos cosas distintas</div>
+      <div class="section-tag">Valor</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Ingresos anualizados</div><div class="stat-value stat-green">+$70M</div><div class="stat-sub">Rentable desde Q1 2026 (reportado)</div></div>
+      <div class="stat-card"><div class="stat-label">Serie A (jul. 2026)</div><div class="stat-value">$65M</div><div class="stat-sub">Valoración $1,000M · Dragonfly</div></div>
+      <div class="stat-card"><div class="stat-label">Mcap del token</div><div class="stat-value stat-orange">~$1,640M</div><div class="stat-sub">FDV ~$2,690M</div></div>
+      <div class="stat-card"><div class="stat-label">Quema estimada / mes</div><div class="stat-value stat-orange">~$1.1M</div><div class="stat-sub">Noviembre, estimación TokenFlow</div></div>
+    </div>
+    <div class="note-box danger">
+      <strong>🔴 El punto clave:</strong> la ronda de $65M de julio se hizo en acciones de la empresa operadora, Venice.ai, Inc., con una valoración de $1,000M, y no se informó ningún componente en tokens. Los holders de VVV no tienen derecho a las acciones ni a los ingresos. Hoy el token vale en el mercado ~$1,640M (Mcap) y ~$2,690M (FDV): más que la empresa en su última ronda. Lo que conecta ambos mundos son las quemas, y esas dependen de la empresa.
+    </div>
+    <div class="note-box">
+      <strong>📌 Nota sobre los datos:</strong> la cifra de ingresos (+$70M anualizados) y la rentabilidad proceden de reportes recogidos por Blockworks, no de estados financieros publicados. La quema mensual en dólares (~$1.1M) es nuestra estimación: ~54,000 VVV quemados en noviembre a un precio cercano a $21. Con esos números, la quema equivaldría a alrededor de un 20% de los ingresos.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">🔐</div>
+      <div class="section-title">Quién decide — Control centralizado</div>
+      <div class="section-tag">Gobernanza</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Aspecto</th><th>Situación</th><th>Riesgo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gobernanza</strong></td><td>VVV no tiene votos de holders</td><td><span class="status-pill pill-red">Sin voz</span></td></tr>
+          <tr><td><strong>Emisiones</strong></td><td>Un multisig 4 de 6 controla el calendario; cambiado seis veces sin votación</td><td><span class="status-pill pill-yellow">Discrecional</span></td></tr>
+          <tr><td><strong>Supply</strong></td><td>Sin máximo: el contrato de staking (proxy actualizable) puede acuñar</td><td><span class="status-pill pill-red">Riesgo de dilución</span></td></tr>
+          <tr><td><strong>Quema discrecional</strong></td><td>Monto mensual decidido por la empresa</td><td><span class="status-pill pill-yellow">Sin regla fija</span></td></tr>
+          <tr><td><strong>Jurisdicción</strong></td><td>Todo depende de una empresa de Wyoming</td><td><span class="status-pill pill-yellow">Regulatorio</span></td></tr>
+          <tr><td><strong>Auditoría</strong></td><td>Trust Security y bug bounty activo</td><td><span class="status-pill pill-green">Mitigación</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ Cómo leerlo:</strong> hasta ahora, la empresa ha usado ese control a favor de los holders: siempre ha bajado la emisión, nunca la ha subido. Pero el riesgo es estructural. Si el multisig se viera comprometido, o si la empresa cambiara de prioridades, no hay ningún mecanismo que proteja al holder. Es una relación de confianza, no un contrato.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-co">📊</div>
+      <div class="section-title">Estructura del suministro</div>
+      <div class="section-tag">Supply Analysis</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Asignación inicial (100M VVV)</th><th>% Génesis</th><th>Situación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Airdrop</strong></td><td>50% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:100%;background:#fdba74;"></div></div></td><td>Lo no reclamado (~33.5M) se quemó en marzo de 2025</td></tr>
+          <tr><td><strong>Venice.ai, Inc.</strong></td><td>35% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:70%;background:#ef4444;"></div></div></td><td style="color:#f87171;">⚠ Incluye 10M para el equipo, liberándose hasta enero de 2027</td></tr>
+          <tr><td><strong>Fondo de incentivos</strong></td><td>10% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:20%;background:#fb923c;"></div></div></td><td>Ecosistema; desbloqueado; no puede pagar al equipo</td></tr>
+          <tr><td><strong>Liquidez DEX</strong></td><td>5% <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:10%;background:#4ade80;"></div></div></td><td>Aerodrome</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:20px;">
+      <div class="meter-label">Mcap/FDV — comparativa con tokens analizados por TokenFlow AI</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Maple (SYRUP)</span><span>92%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:92%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Pyth (PYTH)</span><span>79%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:79%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Plume (PLUME)</span><span>68%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:68%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#fdba74;font-weight:700;margin-bottom:3px;"><span>Venice (VVV)</span><span>61% ★</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-co" style="width:61%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>EigenCloud (EIGEN)</span><span>57%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:57%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Walrus (WAL)</span><span>52%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:52%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>DoubleZero (2Z)</span><span>35%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:35%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kite (KITE)</span><span>24–29%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:27%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kaito (KAITO)</span><span>24%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:24%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Irys (IRYS)</span><span>20–26%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:23%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Gensyn (AI)</span><span>13%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:13%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="note-box success">
+      <strong>🟢 Sin VC en el token:</strong> Erik Voorhees fue el único inversor antes del lanzamiento y no hubo preventas de tokens. No hay un calendario de desbloqueos de fondos como en la mayoría de la serie. El último bloque con calendario, la asignación del equipo, termina de liberarse en enero de 2027.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ El tesoro de la empresa:</strong> Venice.ai, Inc. es el mayor holder: su multisig tenía cerca del 18% del supply total en marzo de 2026. La diferencia entre el supply total (~81.4M) y el circulante (~49.7M) incluye ese tesoro y el VVV en staking bloqueado para DIEM. Ese 18% no tiene calendario público.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">💰</div>
+      <div class="section-title">Captura de valor — En la serie</div>
+      <div class="section-tag">Comparativa</div>
+    </div>
+    <div class="pressure-meter">
+      <div class="meter-label">Vínculo entre el uso de la plataforma y el token</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:70%;"></div></div>
+      <div class="meter-footer"><span>Ninguno</span><span style="color:#4ade80;">🟢 Directo y medible; parte discrecional</span><span>Directo</span></div>
+    </div>
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="alloc-table">
+        <thead><tr><th>Protocolo</th><th>Cómo llega el valor al token</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Livepeer (LPT)</strong></td><td>No llega: comisiones a operadores, inflación a stakers</td></tr>
+          <tr><td><strong>Maple (SYRUP)</strong></td><td>10–30% de los ingresos a recompras, con reglas públicas</td></tr>
+          <tr><td><strong>Pyth (PYTH)</strong></td><td>100% de los ingresos de productos a recompras</td></tr>
+          <tr><td><strong>Gensyn (AI)</strong></td><td>Quema por volumen de Delphi, sin datos públicos</td></tr>
+          <tr><td><strong>Kite (KITE)</strong></td><td>Los pagos viajan en USDC por otras cadenas; el token no está en el camino</td></tr>
+          <tr><td><strong>Irys (IRYS)</strong></td><td>Quema de comisiones + endowment; sin datos públicos</td></tr>
+          <tr><td><strong>EigenCloud (EIGEN)</strong></td><td>Inflación cero propuesta; recompras con ingresos de IA, sin cifras</td></tr>
+          <tr style="background:#1f120a;"><td><strong style="color:#fdba74;">Venice (VVV)</strong></td><td>Quema por cada suscripción y crédito de API + quema mensual discrecional; verificable en la cadena</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">⚔</div>
+      <div class="section-title">Posicionamiento competitivo</div>
+      <div class="section-tag">IA</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Proyecto</th><th>Enfoque</th><th>vs. VVV</th></tr></thead>
+        <tbody>
+          <tr style="background:#1f120a;"><td><strong style="color:#fdba74;">Venice (VVV)</strong></td><td>IA privada para consumidores y API</td><td>— Ingresos reales, token como acceso</td></tr>
+          <tr><td><strong>ChatGPT / Claude / Gemini</strong></td><td>IA centralizada</td><td>Mucho mayores; sin enfoque en privacidad ni token</td></tr>
+          <tr><td><strong>Bittensor (TAO)</strong></td><td>Red de subredes de IA</td><td>Analizado por TokenFlow; más descentralizado, menos producto de consumo</td></tr>
+          <tr><td><strong>Chutes</strong></td><td>Inferencia sobre Bittensor</td><td>Analizado por TokenFlow; compite en API</td></tr>
+          <tr><td><strong>Virtuals (VIRTUAL)</strong></td><td>Agentes de IA en Base</td><td>Analizado por TokenFlow; mismo ecosistema</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>Posición de Venice:</strong> su ventaja es simple: un producto que la gente paga, con un nicho claro (privacidad, sin censura) y un fundador conocido en cripto. Su debilidad también: compite en un mercado donde los gigantes bajan precios rápido, y si el uso cae, caen también las quemas y el valor del acceso vía DIEM.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📈</div>
+      <div class="section-title">Estructura del precio — Del mínimo al máximo en 13 meses</div>
+      <div class="section-tag">Mercado</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Mínimo histórico</div><div class="stat-value">$0.92</div><div class="stat-sub">1 dic. 2025</div></div>
+      <div class="stat-card"><div class="stat-label">Máximo histórico</div><div class="stat-value stat-co">$34.53</div><div class="stat-sub">24 dic. 2026</div></div>
+      <div class="stat-card"><div class="stat-label">Open interest</div><div class="stat-value stat-orange">~$170M</div><div class="stat-sub">≈10% del Mcap</div></div>
+      <div class="stat-card"><div class="stat-label">Futuros / Spot</div><div class="stat-value stat-red">~45x</div><div class="stat-sub">Volumen 24h</div></div>
+    </div>
+    <div class="pressure-meter"><div class="meter-label">Distancia al máximo histórico ($34.53)</div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:96%;"></div></div><div class="meter-footer"><span>ATL</span><span style="color:#4ade80;">🟢 ~4% por debajo del máximo</span><span>ATH</span></div></div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ Cómo leerlo:</strong> VVV es uno de los tokens con mejor rendimiento de 2026: más de 35 veces desde su mínimo de diciembre de 2025. En los últimos días, direcciones vinculadas a Arthur Hayes compraron más VVV, y el 17 de diciembre las liquidaciones de cortos aceleraron la subida. Con futuros que mueven 45 veces el spot, el precio de corto plazo depende mucho del posicionamiento. Un buen negocio no protege de una corrección fuerte después de una subida así.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-co">⚖</div>
+      <div class="section-title">Argumentos alcistas vs. bajistas</div>
+      <div class="section-tag">Veredicto TokenFlow</div>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-bull">
+        <div class="verdict-title">🟢 Argumentos alcistas</div>
+        <div class="verdict-item">Ingresos reales: +$70M anualizados y rentable (reportado)</div>
+        <div class="verdict-item">Quemas automáticas por uso y mensuales, verificables en Base</div>
+        <div class="verdict-item">Emisión de 14M a 1M al año (-93%)</div>
+        <div class="verdict-item">Sin VC en el token ni preventas</div>
+        <div class="verdict-item">DIEM: el token da acceso real a cómputo</div>
+      </div>
+      <div class="verdict-card verdict-bear">
+        <div class="verdict-title">🔴 Argumentos bajistas</div>
+        <div class="verdict-item">Sin derechos sobre la empresa ni sus ingresos</div>
+        <div class="verdict-item">Emisiones y quemas a criterio de un multisig, sin votación</div>
+        <div class="verdict-item">Todavía inflacionario: la quema cubre ~1/3 de la emisión</div>
+        <div class="verdict-item">Mcap del token por encima de la valoración de la empresa</div>
+        <div class="verdict-item">+1,870% en el año; futuros ~45x el spot</div>
+        <div class="verdict-item">Sin supply máximo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <div class="final-title">TokenFlow AI · Veredicto Final</div>
+    <div class="final-score">
+      <div class="score-number">6.0</div>
+      <div>
+        <div class="score-label">Mecanismo real · Precio exigente</div>
+        <div class="score-sub">sobre 10 · La mejor estructura de valor en semanas; el precio y el control centralizado son el riesgo</div>
+      </div>
+    </div>
+    <div class="final-text">
+      Venice es lo que la serie llevaba semanas buscando: un negocio con ingresos reales y un camino medible desde ese negocio hasta el token. Cada suscripción y cada compra de créditos quema VVV, la empresa suma quemas mensuales que van en aumento, y la emisión cayó de 14M a camino de 1M al año. Todo eso se puede comprobar en la cadena.<br><br>
+      Lo que impide una nota más alta es triple. Primero, el token no tiene ningún derecho sobre la empresa: las quemas existen porque Venice decide hacerlas, y un multisig puede cambiar emisiones y quemas sin votación. Segundo, el token aún no es deflacionario: la quema cubrió en noviembre alrededor de un tercio de lo emitido. Tercero, el precio: tras subir más de 35 veces desde su mínimo, el token ya vale en el mercado más que la empresa en su última ronda.<br><br>
+      En la serie, Venice comparte el 6/10 de Arweave y queda por debajo de Maple (7/10), que tiene recompras con reglas públicas. Es el mejor mecanismo que hemos visto en semanas. Que sea una buena compra a este precio es otra pregunta.<br><br>
+      <strong>¿Qué cambiaría el veredicto?</strong> Que las quemas superen de forma sostenida a la emisión, reglas públicas y fijas para la quema discrecional, algún derecho formal del token sobre los ingresos, o límites en la cadena a la capacidad de acuñar.
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:20px;">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👁</div>
+      <div class="section-title">Qué vigilar en los próximos 30–90 días</div>
+      <div class="section-tag">Lista de Monitoreo</div>
+    </div>
+    <div class="watch-item"><div class="watch-dot dot-co"></div><div class="watch-text"><strong>5 de enero, febrero y marzo:</strong> los recortes de emisión a 1.8M, 1.5M y 1M deben aparecer en el contrato de staking.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-green"></div><div class="watch-text"><strong>Quema de enero:</strong> ¿octavo récord mensual seguido? Comparar el total quemado con los ~150,000 VVV emitidos ese mes.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Fin del vesting del equipo (enero de 2027):</strong> los últimos tokens de la asignación del equipo quedan libres.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>Derivados:</strong> con futuros 45 veces el spot y el precio en máximos, las liquidaciones pueden mover el precio fuerte en ambos sentidos.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Movimientos del tesoro de Venice.ai, Inc.:</strong> ~18% del supply sin calendario público.</div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong style="color:#fdba74;">TokenFlow AI</strong> · Investigación de tokenómica AI, DePIN y RWA · Sin hype. Solo estructura.<br>
+  Fecha del análisis: 25 de diciembre de 2026 · Este análisis no constituye asesoramiento de inversión. DYOR.<br>
+  Fuentes: CoinGecko, DefiLlama, Blockworks Token Transparency, The Defiant, Bankless, TokenPost, Wisevoter, Crypto Briefing, KuCoin, Own Your Mind, WEEX<br>
+  <a href="https://t.me/TokenFlowAI">Únete en Telegram</a> · <a href="https://wa.me/?text=An%C3%A1lisis%20de%20Venice%20(%24VVV)%20por%20TokenFlow%20AI%3A%20https%3A%2F%2Fbmisi70.github.io%2Ftokenflowai.github.io%2FTokenFlow_VVV_Analisis_2026_ES.html">Compartir por WhatsApp</a>
+</div>
+
+</body>
+</html>
