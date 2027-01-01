@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenFlow AI – Análisis Quant (QNT) 2027</title>
+<meta name="description" content="Análisis tokenómico de Quant ($QNT): supply 100% en circulación y sin inflación, bancos reales usando su tecnología, y la gran pregunta: ¿esa adopción llega al token? Sin hype. Solo estructura.">
+<script data-goatcounter="https://tokenflowai.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'JetBrains Mono', monospace; background: #0a0e1a; color: #e2e8f0; line-height: 1.7; font-size: 14px; }
+
+  .header { background: linear-gradient(135deg, #0a0e1a 0%, #1f1a07 50%, #0a0e1a 100%); border-bottom: 1px solid #ca8a04; padding: 44px 32px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 500px; height: 200px; background: radial-gradient(ellipse, rgba(250,204,21,0.10) 0%, transparent 70%); pointer-events: none; }
+  .brand { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #facc15; margin-bottom: 14px; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; letter-spacing: -1px; }
+  .title span { color: #facc15; }
+  .subtitle { font-size: 12px; color: #64748b; margin-bottom: 22px; letter-spacing: 1px; }
+  .verdict-badge { display: inline-block; padding: 8px 24px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1px solid; font-family: 'JetBrains Mono', monospace; }
+  .badge-warning { background: #451a03; color: #fb923c; border-color: #9a3412; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 36px 20px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 36px; }
+  .stat-card { background: #0d1525; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; text-align: center; }
+  .stat-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .stat-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
+  .stat-gd { color: #facc15; }
+  .stat-green { color: #4ade80; }
+  .stat-yellow { color: #fbbf24; }
+  .stat-red { color: #f87171; }
+  .stat-orange { color: #fb923c; }
+
+  .section { background: #0d1525; border: 1px solid #1e293b; border-radius: 8px; padding: 26px; margin-bottom: 18px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+  .section-icon { width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .icon-blue { background: #1e3a5f; }
+  .icon-red { background: #450a0a; }
+  .icon-yellow { background: #422006; }
+  .icon-green { background: #052e16; }
+  .icon-gd { background: #422006; }
+  .section-title { font-size: 15px; font-weight: 700; color: #f1f5f9; }
+  .section-tag { font-size: 10px; color: #475569; margin-left: auto; letter-spacing: 1px; text-transform: uppercase; }
+
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .concept-card { background: #1c1806; border: 1px solid #713f12; border-radius: 6px; padding: 16px; }
+  .concept-card-title { font-size: 11px; color: #facc15; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .concept-card-text { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .table-wrap { overflow-x: auto; }
+  .alloc-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .alloc-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e293b; }
+  .alloc-table td { padding: 11px 12px; border-bottom: 1px solid #0f172a; font-size: 13px; vertical-align: middle; }
+  .alloc-table tr:last-child td { border-bottom: none; }
+  .alloc-table tr.stale td { color: #475569; }
+  .alloc-bar-wrap { background: #1e293b; border-radius: 2px; height: 5px; width: 90px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+  .alloc-bar { height: 5px; border-radius: 2px; display: block; }
+
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+  .pill-green { background: #052e16; color: #4ade80; }
+  .pill-yellow { background: #422006; color: #fbbf24; }
+  .pill-red { background: #450a0a; color: #f87171; }
+  .pill-gd { background: #422006; color: #fef08a; }
+
+  .pressure-meter { margin: 14px 0; }
+  .meter-label { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  .meter-bar-wrap { background: #1e293b; border-radius: 3px; height: 10px; overflow: hidden; }
+  .meter-bar { height: 10px; border-radius: 3px; }
+  .meter-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .meter-orange { background: linear-gradient(90deg, #ea580c, #fb923c); }
+  .meter-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .meter-yellow { background: linear-gradient(90deg, #ca8a04, #fbbf24); }
+  .meter-gd { background: linear-gradient(90deg, #ca8a04, #facc15); }
+  .meter-footer { display: flex; justify-content: space-between; font-size: 10px; color: #475569; margin-top: 4px; gap: 8px; }
+
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .verdict-card { border-radius: 6px; padding: 20px; }
+  .verdict-bull { background: #052e16; border: 1px solid #166534; }
+  .verdict-bear { background: #450a0a; border: 1px solid #7f1d1d; }
+  .verdict-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+  .verdict-bull .verdict-title { color: #4ade80; }
+  .verdict-bear .verdict-title { color: #f87171; }
+  .verdict-item { font-size: 12px; color: #cbd5e1; margin-bottom: 9px; padding-left: 18px; position: relative; line-height: 1.5; }
+  .verdict-item::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .verdict-bull .verdict-item::before { color: #4ade80; }
+  .verdict-bear .verdict-item::before { color: #f87171; }
+
+  .final-verdict { background: linear-gradient(135deg, #1f1a07, #0f172a); border: 1px solid #ca8a04; border-radius: 8px; padding: 30px; margin-top: 8px; }
+  .final-title { font-size: 11px; color: #facc15; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; font-weight: 700; }
+  .final-score { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .score-number { font-size: 68px; font-weight: 900; color: #fbbf24; line-height: 1; }
+  .score-label { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .score-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+  .final-text { font-size: 13px; color: #cbd5e1; line-height: 1.9; }
+
+  .watch-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .watch-item:last-child { border-bottom: none; }
+  .watch-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-gd { background: #facc15; }
+  .watch-text { color: #cbd5e1; }
+  .watch-text strong { color: #f8fafc; }
+
+  .note-box { background: #141104; border-left: 3px solid #facc15; border-radius: 0 6px 6px 0; padding: 14px 16px; font-size: 12px; color: #94a3b8; margin: 14px 0; line-height: 1.8; }
+  .note-box.warning { border-left-color: #f59e0b; background: #0d1105; }
+  .note-box.danger { border-left-color: #ef4444; background: #0d0808; }
+  .note-box.success { border-left-color: #22c55e; background: #050f05; }
+  .note-box strong { color: #e2e8f0; }
+
+  .footer { text-align: center; padding: 28px; color: #334155; font-size: 11px; border-top: 1px solid #1e293b; margin-top: 36px; letter-spacing: 0.5px; line-height: 2; }
+  .footer a { color: #facc15; }
+
+  @media (max-width: 600px) {
+    .verdict-grid, .concept-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-number { font-size: 52px; }
+    .title { font-size: 28px; }
+    .final-score { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">🔵 TokenFlow AI · Investigación de Tokenómica AI</div>
+  <div class="title">Quant · <span>QNT</span></div>
+  <div class="subtitle">Análisis completo — Los bancos eligieron a Quant. ¿Eligieron también a QNT? · 1 de enero de 2027</div>
+  <div class="verdict-badge badge-warning">⚠ Supply impecable · Adopción bancaria real · Vínculo con el token sin demostrar</div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Precio (USD)</div><div class="stat-value stat-gd">~$118</div><div class="stat-sub">31 dic. · CoinGecko</div></div>
+    <div class="stat-card"><div class="stat-label">Cap. de Mercado</div><div class="stat-value">~$1,725M</div><div class="stat-sub">#46 · CoinGecko</div></div>
+    <div class="stat-card"><div class="stat-label">FDV</div><div class="stat-value">~$1,731M</div><div class="stat-sub">Mcap/FDV ≈ 100%</div></div>
+    <div class="stat-card"><div class="stat-label">Desde ATH</div><div class="stat-value stat-red">-72%</div><div class="stat-sub">ATH: $427 (2021)</div></div>
+    <div class="stat-card"><div class="stat-label">Suministro</div><div class="stat-value stat-green">14.6M</div><div class="stat-sub">Fijo desde 2018, sin emisión</div></div>
+    <div class="stat-card"><div class="stat-label">Desbloqueos</div><div class="stat-value stat-green">0</div><div class="stat-sub">Vesting completo en 2020</div></div>
+    <div class="stat-card"><div class="stat-label">Desde el pico de sept.</div><div class="stat-value stat-red">-68%</div><div class="stat-sub">Máximo intradía: $373</div></div>
+    <div class="stat-card"><div class="stat-label">Recompras / quema</div><div class="stat-value stat-red">Ninguna</div><div class="stat-sub">Sin mecanismo anunciado</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-gd">🏦</div>
+      <div class="section-title">¿Qué es Quant? — El conector de los bancos</div>
+      <div class="section-tag">RWA / Interoperabilidad</div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:18px;">Quant Network es una empresa británica fundada en 2015 por Gilbert Verdian, que trabajó en ciberseguridad para el gobierno del Reino Unido. Su producto, Overledger, es una capa de software que conecta distintas blockchains entre sí y con los sistemas tradicionales de los bancos. Quant no tiene una blockchain propia: funciona por encima de las existentes. El token QNT es un ERC-20 en Ethereum, lanzado en 2018, y se usa para pagar licencias y servicios de Quant y para el staking de los nodos.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-card-title">Overledger</div>
+        <div class="concept-card-text">La plataforma de interoperabilidad: permite a una aplicación operar en varias cadenas a la vez, sin reescribirla para cada una.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Fusion Rollup</div>
+        <div class="concept-card-text">La red multicadena de Quant, abierta al público en noviembre de 2026 tras verificación de identidad. Según Quant, conecta 74 blockchains.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">Depósitos tokenizados</div>
+        <div class="concept-card-text">Dinero bancario en forma de token, que sigue dentro del sistema bancario. Es el caso de uso que llevó a Quant a los titulares en 2026.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-card-title">QNT</div>
+        <div class="concept-card-text">Se usa para licencias, servicios y staking de nodos. No da derechos de gobierno, dividendos ni participación en la empresa.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>🔑 Contexto de la serie:</strong> la semana pasada, Venice mostró ingresos reales y quemas medibles, pero un token sin derechos sobre la empresa. Quant es la versión bancaria de la misma pregunta: los clientes más serios del sector eligen su tecnología, pero nadie ha dicho si tienen que comprar el token.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">📈</div>
+      <div class="section-title">Septiembre de 2026 — Los bancos llegan</div>
+      <div class="section-tag">Adopción</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Fecha</th><th>Qué pasó</th><th>Precio de QNT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sept. 2026 (antes)</strong></td><td>QNT en un rango estrecho</td><td><span class="status-pill pill-yellow">$60–70</span></td></tr>
+          <tr style="background:#1c1806;"><td><strong style="color:#facc15;">24 sept. 2026</strong></td><td>The Clearing House, el operador de pagos propiedad de los grandes bancos de EE.UU., elige a Quant para su red de depósitos tokenizados, conectada con RTP y CHIPS</td><td><span class="status-pill pill-green">~$70 → $99</span></td></tr>
+          <tr><td><strong>24–26 sept. 2026</strong></td><td>Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest y Santander completan los primeros pagos reales con libras tokenizadas sobre una plataforma de Quant</td><td><span class="status-pill pill-green">~$152</span></td></tr>
+          <tr><td><strong>27 sept. 2026</strong></td><td>Máximo intradía del rally, con más de $1,000M de volumen en 24 horas</td><td><span class="status-pill pill-gd">$373</span></td></tr>
+          <tr><td><strong>23 nov. 2026</strong></td><td>Fusion Rollup abre su mainnet al público</td><td><span class="status-pill pill-yellow">~$136</span></td></tr>
+          <tr><td><strong>4 dic. 2026</strong></td><td>Caída de ~21% en un día</td><td><span class="status-pill pill-red">~$112–117</span></td></tr>
+          <tr><td><strong>31 dic. 2026</strong></td><td>Hoy</td><td><span class="status-pill pill-red">~$118</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box success" style="margin-top:14px;">
+      <strong>🟢 Esto es adopción real:</strong> no son pilotos de marketing. The Clearing House es la infraestructura de pagos de los grandes bancos estadounidenses, y sus redes liquidan más de $2 billones al día en total. En el Reino Unido, siete bancos ya movieron dinero real de clientes. La red de The Clearing House se espera para el primer semestre de 2027, y para el primer trimestre hay tres emisiones de bonos digitales previstas en el Reino Unido que podrían liquidarse con tecnología de Quant.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">❓</div>
+      <div class="section-title">La gran pregunta — ¿Los bancos necesitan QNT?</div>
+      <div class="section-tag">Captura de Valor</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Lo que sabemos</th><th>Lo que no sabemos</th></tr></thead>
+        <tbody>
+          <tr><td>Las licencias de Overledger se pueden pagar en QNT (£100 al año por usuario desde 2021)</td><td>Cuánto pagan los bancos y en qué moneda: los términos privados no se publican</td></tr>
+          <tr><td>Las tarifas de la plataforma también se pueden pagar en dólares</td><td>Si The Clearing House o los bancos británicos compran QNT</td></tr>
+          <tr><td>Los nodos de confianza hacen staking de QNT</td><td>La tasa de recompensa, el tamaño del pool y cuándo llega el staking para nodos públicos</td></tr>
+          <tr><td>Ni The Clearing House ni UK Finance mencionan QNT en sus anuncios</td><td>Si las transferencias de depósitos tokenizados usan QNT en algún paso</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pressure-meter" style="margin-top:16px;">
+      <div class="meter-label">Vínculo demostrado entre la adopción bancaria y la demanda de QNT</div>
+      <div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:20%;"></div></div>
+      <div class="meter-footer"><span>Ninguno</span><span style="color:#f87171;">🔴 Posible en el diseño, no demostrado</span><span>Directo</span></div>
+    </div>
+    <div class="note-box danger" style="margin-top:14px;">
+      <strong>🔴 El punto clave:</strong> un banco puede pagar a Quant por su software con un contrato normal, en dólares o en libras, sin tocar el token. Ningún anuncio dice que la red tenga que comprar QNT en el mercado, guardarlo como reserva o exigir a los bancos que lo adquieran. El negocio de Quant puede crecer mucho sin que eso se traduzca en demanda medible de QNT.
+    </div>
+    <div class="note-box">
+      <strong>📌 Nota sobre los datos:</strong> las fuentes no coinciden sobre qué pasa con el QNT de las licencias. Algunas explicaciones (KuCoin, Capmad) dicen que queda bloqueado durante los 12 meses de la licencia; el informe de transparencia de Blockworks dice que las tarifas llegan a Quant Network Ltd como ingreso comercial y no aclara si se bloquean o se queman. Y a £100 por usuario al año, hacen falta muchísimas licencias para mover un token de $1,700M.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">📊</div>
+      <div class="section-title">Estructura del suministro — La más limpia de la serie</div>
+      <div class="section-tag">Supply Analysis</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Etapa (2018)</th><th>QNT</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Venta pública (ICO)</strong></td><td>9.96M <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:68%;background:#4ade80;"></div></div></td><td>Vendidos a ~$1.10; recaudaron $11M</td></tr>
+          <tr><td><strong>Reservado por la empresa</strong></td><td>4.65M <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:32%;background:#facc15;"></div></div></td><td>Reserva, fundadores y asesores; vesting completo en abril de 2020</td></tr>
+          <tr><td><strong>Quemados (14 sept. 2018)</strong></td><td>9.55M <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:65%;background:#ef4444;"></div></div></td><td>Tokens no vendidos, destruidos</td></tr>
+          <tr style="background:#1c1806;"><td><strong style="color:#facc15;">Supply total</strong></td><td>14.61M</td><td>Fijo: el contrato no puede crear más tokens</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pressure-meter" style="margin-top:20px;">
+      <div class="meter-label">Mcap/FDV — comparativa con tokens analizados por TokenFlow AI</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#facc15;font-weight:700;margin-bottom:3px;"><span>Quant (QNT)</span><span>~100% ★</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-gd" style="width:100%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Maple (SYRUP)</span><span>92%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:92%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Pyth (PYTH)</span><span>79%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-green" style="width:79%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Plume (PLUME)</span><span>68%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:68%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Venice (VVV)</span><span>61%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:61%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>EigenCloud (EIGEN)</span><span>57%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:57%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Walrus (WAL)</span><span>52%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-orange" style="width:52%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>DoubleZero (2Z)</span><span>35%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:35%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kite (KITE)</span><span>24–29%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:27%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Kaito (KAITO)</span><span>24%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:24%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:3px;"><span>Gensyn (AI)</span><span>13%</span></div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:13%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="note-box success">
+      <strong>🟢 Sin presión de oferta:</strong> no hay desbloqueos, no hay inflación y no hay nuevos tokens posibles. El contrato terminó la acuñación en 2018, y todo el vesting se completó en 2020. Junto con Arweave, es el supply más limpio que hemos analizado: todo lo que hay, ya está en el mercado.
+    </div>
+    <div class="note-box warning">
+      <strong>⚠ Una duda sin resolver:</strong> en 2018, la empresa tenía ~4.65M QNT, el 31.8% del supply. Según Blockworks, Etherscan muestra hoy unos 68,000 QNT en manos de la empresa, y no está explicado cómo se pasó de una cifra a la otra. Quant no publica el saldo de su tesoro. Además, los agregadores muestran cifras de supply distintas (14.6M, 14.8M o 14.9M), una diferencia menor pero que conviene tener presente.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">💰</div>
+      <div class="section-title">Captura de valor — En la serie</div>
+      <div class="section-tag">Comparativa</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Protocolo</th><th>Cómo llega el valor al token</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arweave (AR)</strong></td><td>Supply 100% distribuido; endowment de almacenamiento, sin derechos formales</td></tr>
+          <tr><td><strong>Maple (SYRUP)</strong></td><td>10–30% de los ingresos a recompras, con reglas públicas</td></tr>
+          <tr><td><strong>Pyth (PYTH)</strong></td><td>100% de los ingresos de productos a recompras</td></tr>
+          <tr><td><strong>Centrifuge (CFG)</strong></td><td>El valor pasa a acciones de la empresa</td></tr>
+          <tr><td><strong>Kite (KITE)</strong></td><td>Los pagos viajan en USDC por otras cadenas; el token no está en el camino</td></tr>
+          <tr><td><strong>EigenCloud (EIGEN)</strong></td><td>Inflación cero propuesta; recompras con ingresos de IA, sin cifras</td></tr>
+          <tr><td><strong>Venice (VVV)</strong></td><td>Quema por cada suscripción y crédito de API; verificable, pero a criterio de la empresa</td></tr>
+          <tr style="background:#1c1806;"><td><strong style="color:#facc15;">Quant (QNT)</strong></td><td>Licencias y servicios pagables en QNT; sin recompras ni quema; uso bancario del token sin confirmar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ Cómo leerlo:</strong> Quant comparte con Arweave un supply perfecto, y con Centrifuge y Venice un problema de fondo: el valor del negocio queda en la empresa. Quant Network Ltd es una compañía privada (ingresos declarados entre £10M y £50M en el ejercicio a septiembre de 2025, según Tracxn), y el token no da ningún derecho sobre ella. Sin gobernanza, sin DAO y sin planes de tenerla.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">⚔</div>
+      <div class="section-title">Posicionamiento competitivo</div>
+      <div class="section-tag">Depósitos tokenizados</div>
+    </div>
+    <div class="table-wrap">
+      <table class="alloc-table">
+        <thead><tr><th>Proyecto</th><th>Enfoque</th><th>vs. QNT</th></tr></thead>
+        <tbody>
+          <tr style="background:#1c1806;"><td><strong style="color:#facc15;">Quant (QNT)</strong></td><td>Orquestación entre bancos y cadenas</td><td>— The Clearing House y bancos británicos</td></tr>
+          <tr><td><strong>Canton Network</strong></td><td>Red para instituciones financieras</td><td>Ya usada por JPMorgan (JPMD) y DTCC</td></tr>
+          <tr><td><strong>Hazel Network</strong></td><td>Depósitos tokenizados para bancos de EE.UU.</td><td>Abierta en diciembre por Vantage Bank y Custodia</td></tr>
+          <tr><td><strong>Chainlink (LINK)</strong></td><td>Interoperabilidad (CCIP) y datos</td><td>Analizado por TokenFlow; fuerte presencia institucional</td></tr>
+          <tr><td><strong>Stablecoins (USDC, USDT)</strong></td><td>Dinero digital fuera del banco</td><td>La alternativa que los bancos quieren evitar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:14px;">
+      <strong>Posición de Quant:</strong> llegó primero a dos de las iniciativas bancarias más importantes de 2026, lo que le da una ventaja real. Pero la competencia se mueve rápido: Canton ya tiene a JPMorgan, y en diciembre abrió Hazel, otra red de depósitos tokenizados para bancos de EE.UU. Ganar clientes es una cosa; que eso beneficie al token, otra.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📉</div>
+      <div class="section-title">Estructura del precio</div>
+      <div class="section-tag">Mercado</div>
+    </div>
+    <div class="stats-grid" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-label">Open interest</div><div class="stat-value stat-green">~$44M</div><div class="stat-sub">≈2.5% del Mcap</div></div>
+      <div class="stat-card"><div class="stat-label">Futuros / Spot</div><div class="stat-value stat-orange">~8x</div><div class="stat-sub">Volumen 24h</div></div>
+      <div class="stat-card"><div class="stat-label">1 año</div><div class="stat-value stat-green">+67%</div><div class="stat-sub">CoinGecko</div></div>
+      <div class="stat-card"><div class="stat-label">Holders</div><div class="stat-value">192,000+</div><div class="stat-sub">En Ethereum (17 dic.)</div></div>
+    </div>
+    <div class="pressure-meter"><div class="meter-label">Recorrido desde el pico de septiembre ($373)</div><div class="meter-bar-wrap"><div class="meter-bar meter-red" style="width:68%;"></div></div><div class="meter-footer"><span>Pico</span><span style="color:#f87171;">🔴 -68% desde el máximo del rally</span><span>Hoy</span></div></div>
+    <div class="note-box warning" style="margin-top:14px;">
+      <strong>⚠ Cómo leerlo:</strong> el anuncio de septiembre multiplicó el precio por más de cinco en cuatro días, y desde entonces devolvió dos tercios de la subida. Aun así, QNT sigue un 67% por encima de hace un año y el número de holders no deja de crecer. A diferencia de otros tokens de la serie, los derivados pesan poco: el open interest es solo un 2.5% del Mcap. Este precio lo mueven sobre todo las noticias de adopción.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-gd">⚖</div>
+      <div class="section-title">Argumentos alcistas vs. bajistas</div>
+      <div class="section-tag">Veredicto TokenFlow</div>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card verdict-bull">
+        <div class="verdict-title">🟢 Argumentos alcistas</div>
+        <div class="verdict-item">Supply fijo, 100% en circulación, sin desbloqueos ni inflación</div>
+        <div class="verdict-item">Adopción bancaria real: The Clearing House y siete bancos británicos</div>
+        <div class="verdict-item">Red de The Clearing House prevista para el primer semestre de 2027</div>
+        <div class="verdict-item">Derivados con poco peso: OI ≈ 2.5% del Mcap</div>
+        <div class="verdict-item">Holders en crecimiento: más de 192,000</div>
+      </div>
+      <div class="verdict-card verdict-bear">
+        <div class="verdict-title">🔴 Argumentos bajistas</div>
+        <div class="verdict-item">Ningún anuncio bancario menciona QNT</div>
+        <div class="verdict-item">Las tarifas se pueden pagar en dólares</div>
+        <div class="verdict-item">Sin recompras, sin quema, sin derechos sobre la empresa</div>
+        <div class="verdict-item">Tesoro de la empresa sin publicar</div>
+        <div class="verdict-item">Competencia creciente: Canton, Hazel, Chainlink</div>
+        <div class="verdict-item">-68% desde el pico de septiembre</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-verdict">
+    <div class="final-title">TokenFlow AI · Veredicto Final</div>
+    <div class="final-score">
+      <div class="score-number">5.0</div>
+      <div>
+        <div class="score-label">Supply perfecto · Vínculo por demostrar</div>
+        <div class="score-sub">sobre 10 · La estructura más limpia de la serie; la demanda del token, una hipótesis</div>
+      </div>
+    </div>
+    <div class="final-text">
+      Quant tiene dos cosas que casi ningún token de la serie reúne. La primera es un supply impecable: 14.6M QNT, todos en circulación, sin inflación, sin desbloqueos y sin posibilidad de crear más. La segunda es adopción real, no de marketing: la infraestructura de pagos de los grandes bancos de EE.UU. y siete bancos británicos usan su tecnología.<br><br>
+      El problema es que falta el puente entre ambas. Ningún anuncio dice que los bancos tengan que comprar, bloquear o usar QNT. Las tarifas se pueden pagar en dólares, no hay recompras ni quemas, y el token no da derechos sobre una empresa privada que no publica su tesoro. El rally de septiembre fue el mercado apostando a que ese puente existe. Los dos tercios que devolvió desde entonces muestran que todavía es una apuesta.<br><br>
+      En la serie, Quant queda por debajo de Arweave (6/10), que también tiene supply perfecto, y por debajo de Venice (6/10), que tiene quemas medibles. Pero está muy por encima de Kite (3/10): aquí el token todavía puede estar en el camino; solo falta que alguien lo confirme.<br><br>
+      <strong>¿Qué cambiaría el veredicto?</strong> Que Quant o The Clearing House confirmen que la red usa QNT (compra, bloqueo o pago de tarifas), que Quant publique el saldo de su tesoro, o un mecanismo de recompra o quema con parte de los ingresos.
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:20px;">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👁</div>
+      <div class="section-title">Qué vigilar en los próximos 30–90 días</div>
+      <div class="section-tag">Lista de Monitoreo</div>
+    </div>
+    <div class="watch-item"><div class="watch-dot dot-gd"></div><div class="watch-text"><strong>Lanzamiento de la red de The Clearing House (1S 2027):</strong> la primera prueba de si el token aparece en el flujo.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-green"></div><div class="watch-text"><strong>Bonos digitales en el Reino Unido (1T 2027):</strong> tres emisiones previstas que podrían liquidarse con tecnología de Quant.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Staking para nodos públicos de Fusion:</strong> en construcción y sin fecha; sería un uso del token medible en la cadena.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-red"></div><div class="watch-text"><strong>Competencia:</strong> el avance de Hazel y Canton entre los bancos de EE.UU.</div></div>
+    <div class="watch-item"><div class="watch-dot dot-yellow"></div><div class="watch-text"><strong>Cuentas de Quant Network Ltd:</strong> cualquier dato público sobre ingresos o sobre el tesoro de QNT.</div></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong style="color:#facc15;">TokenFlow AI</strong> · Investigación de tokenómica AI, DePIN y RWA · Sin hype. Solo estructura.<br>
+  Fecha del análisis: 1 de enero de 2027 · Este análisis no constituye asesoramiento de inversión. DYOR.<br>
+  Fuentes: CoinGecko, Blockworks Token Transparency, CryptoSlate, Tapbit, Disruption Banking, CoinMarketCap, BSC News, MrNasdog, KuCoin, Capmad, Tracxn, Companies House<br>
+  <a href="https://t.me/TokenFlowAI">Únete en Telegram</a> · <a href="https://wa.me/?text=An%C3%A1lisis%20de%20Quant%20(%24QNT)%20por%20TokenFlow%20AI%3A%20https%3A%2F%2Fbmisi70.github.io%2Ftokenflowai.github.io%2FTokenFlow_QNT_Analisis_2027_ES.html">Compartir por WhatsApp</a>
+</div>
+
+</body>
+</html>
